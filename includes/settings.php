@@ -223,6 +223,7 @@ function luxport_settings_schema() {
 				'cv_file'        => array( 'CV file (PDF). To update your CV later, upload the new PDF here and save; every button switches to it.', 'file', 0 ),
 				'cv_file_alt'    => array( 'CV for the other language (optional, e.g. an English CV for the English pages; empty = the same file)', 'file', 0 ),
 				'cv_label'       => array( 'Button text', 'text', 'Download CV' ),
+				'cv_new_tab'     => array( 'Open the PDF in a new browser tab (untick to download it instead)', 'checkbox', 1 ),
 				'cv_show_meta'   => array( 'Show "PDF · size" next to the button text', 'checkbox', 1 ),
 				'cv_in_hero'     => array( 'Show the button in the hero (next to the other buttons)', 'checkbox', 1 ),
 				'cv_in_about'    => array( 'Show the button under the About text (homepage and About page)', 'checkbox', 1 ),
