@@ -1,0 +1,83 @@
+=== Lux Portfolio ===
+Contributors: minsa111
+Tags: portfolio, personal website, freelancer, case study, elementor
+Requires at least: 6.0
+Tested up to: 6.9
+Requires PHP: 7.4
+Stable tag: 2.0.0
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+A glowing purple/pink portfolio for web developers and freelancers, editable in WordPress, with case studies, services, location pages and schema.
+
+== Description ==
+
+Lux Portfolio turns any page into a one-page portfolio and adds the pages a freelancer needs around it. Everything is edited in WordPress, under Lux Portfolio in the admin menu.
+
+* Hero with photo, badge, buttons and floating stats
+* About, Experience timeline, Education & Certifications
+* Projects with their own case study pages (built-in layout, or paste your own HTML) and a /portfolio/ index
+* Services, FAQ (accordion + FAQPage schema), contact section with a quote form (requests are saved under Inquiries and emailed to you)
+* About page, Contact page, one page per service, one page per city or area
+* Site header with mega menus (projects and services), language switch and mobile menu; site footer
+* "Download CV" button: upload your PDF once, update it any time
+* Person / ProfilePage / Service / ContactPage schema, joined to Yoast SEO's graph when Yoast is active
+* Two languages with Polylang (texts per language, photos and links shared)
+* Works inside Elementor (Shortcode widget) and with Ultimate Addons header/footer templates
+
+The plugin ships with neutral sample content (one job, one project, four services, three FAQ). Edit or delete it.
+
+== Installation ==
+
+1. Plugins → Add New → Upload Plugin → choose lux-portfolio.zip → Install → Activate.
+2. Pages → Add New (e.g. "Home") → Edit with Elementor. Page Layout "Elementor Full Width", add a Shortcode widget with [luxport_portfolio], container Full Width with 0 padding.
+3. Settings → Reading → set the page as the homepage if you want.
+4. Lux Portfolio → Profile & Settings: fill in your name, texts, photos, contact details and schema. The top of that screen has step-by-step guides for every page type.
+
+== Updates ==
+
+The plugin updates itself from GitHub Releases (github.com/Minsa111/lux-portfolio). When a new release is published, WordPress shows "Update now" on the Plugins screen like any other plugin. "Check for updates" under the plugin's name checks straight away.
+
+Your settings, photos, projects and other content live in the WordPress database, so updates never overwrite them.
+
+== Shortcodes ==
+
+[luxport_portfolio]  the whole one-page portfolio
+[luxport_hero nav="yes|no"]  [luxport_about]  [luxport_experience]  [luxport_projects count="3"]  [luxport_services]  [luxport_faq]  [luxport_contact]
+[luxport_schema]  schema only, no visible output
+[luxport_header]  [luxport_footer]  site header and footer
+[luxport_about_page]  [luxport_contact_page faq="no"]
+[luxport_services_page]  overview of all services
+[luxport_service_page service="web-development"]  one service's page (keys: web-development, seo, digital-marketing, website-care, or the key you give a service). Short versions: [luxport_service_web_development] [luxport_service_seo] [luxport_service_digital_marketing] [luxport_service_website_care]
+[luxport_locations]  the service areas page
+[luxport_location city="springfield"]  one city's page (add cities under Lux Portfolio → Locations)
+[luxport_cv_button style="primary|ghost" label="…" align="center"]  Download CV button
+
+Section anchors for menus: /#lux-about /#lux-experience /#lux-work /#lux-services /#lux-faq /#lux-contact
+
+== Frequently Asked Questions ==
+
+= Two languages? =
+Install Polylang and add your languages. Profile & Settings gets a tab per language; Experience, Projects, Services, FAQ and Locations become translatable. Photos, links, numbers and switches are shared.
+
+= A case study page shows "Page not found" =
+Settings → Permalinks → Save (no changes needed).
+
+= Quote form emails don't arrive =
+Requests are always saved under Lux Portfolio → Inquiries. For reliable email install an SMTP plugin such as WP Mail SMTP. With page caching, keep the cache lifetime under 12 hours so the form's security token stays valid.
+
+= Reusing the design on other pages =
+Give any Elementor container the CSS class "lux" and use the lux- classes inside an HTML widget, e.g. <span class="lux-shine">text</span> or <a class="lux-btn primary" href="#">Button</a>.
+
+== External services ==
+
+* Google Fonts (fonts.googleapis.com, fonts.gstatic.com): the Space Grotesk and Inter fonts are loaded from Google on the front end. Google's privacy policy: https://policies.google.com/privacy
+* GitHub (api.github.com): the WordPress admin checks the plugin's GitHub repository for new releases, at most every 6 hours. Only the request itself is sent, no site data. GitHub's privacy statement: https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement
+
+== Changelog ==
+
+= 2.0.0 =
+* Public template: personal content removed; neutral sample content and empty profile fields.
+* All code names now use the "luxport_" prefix. Sites on 1.x are moved over automatically: settings, posts, meta fields, menu links, Yoast settings and shortcodes inside pages and Elementor. Old [lux_…] shortcodes keep working on those sites.
+* Updates from GitHub Releases.
+* Location pages ship without starter cities.

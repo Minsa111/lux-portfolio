@@ -1,0 +1,15 @@
+.lux-admin-help{background:#fff;border-left:4px solid #a855f7;padding:4px 16px;margin:16px 0;max-width:960px}
+.lux-admin-help code{font-size:12px}
+.lux-admin-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px;position:sticky;top:32px;z-index:5;background:#f0f0f1;padding:8px 0}
+.lux-admin-tabs a{padding:6px 12px;border-radius:999px;background:#fff;border:1px solid #dcdcde;text-decoration:none;color:#2c3338}
+.lux-admin-tabs a:hover{border-color:#a855f7;color:#7c3aed}
+.lux-admin-card{background:#fff;border:1px solid #dcdcde;border-radius:8px;padding:6px 20px;margin:16px 0;max-width:960px;scroll-margin-top:90px}
+.lux-admin-card h2{margin:14px 0 0}
+.lux-image-preview{max-width:160px;max-height:160px;border-radius:8px;display:block;margin-bottom:6px;object-fit:cover}
+.lux-gallery-thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.lux-gallery-thumbs img{width:80px;height:80px;object-fit:cover;border-radius:6px;border:1px solid #dcdcde}
+.lux-admin-guide{margin:4px 0 12px}
+.lux-admin-guide summary{cursor:pointer;color:#7c3aed}
+.lux-admin-guide ol{margin:8px 0 4px 20px}
+.lux-admin-guide li{margin-bottom:4px}
+textarea.lux-html-field{font-family:Menlo,Consolas,Monaco,monospace;font-size:12px;line-height:1.5;background:#1d1b26;color:#f4ecff;border-radius:6px}
