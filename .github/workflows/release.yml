@@ -1,0 +1,42 @@
+name: Release
+
+# Push a tag like v2.0.1 to publish a release with lux-portfolio.zip attached.
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the tag matches the plugin version
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          VERSION=$(grep -m1 -E '^\s*\*\s*Version:' lux-portfolio.php | sed -E 's/.*Version:\s*//' | tr -d '[:space:]')
+          CONST=$(grep -m1 "LUXPORT_VERSION'" lux-portfolio.php | sed -E "s/.*'([0-9][^']*)'.*/\1/")
+          echo "Tag: $TAG, header: $VERSION, constant: $CONST"
+          if [ "$TAG" != "$VERSION" ] || [ "$TAG" != "$CONST" ]; then
+            echo "::error::Tag v$TAG does not match the plugin version ($VERSION / $CONST)."
+            exit 1
+          fi
+
+      - name: Build lux-portfolio.zip
+        run: |
+          mkdir -p build/lux-portfolio
+          rsync -a ./ build/lux-portfolio/ \
+            --exclude '.git' --exclude '.github' --exclude 'build' \
+            --exclude '.gitignore' --exclude '.gitattributes' --exclude 'README.md' \
+            --exclude 'CHANGELOG.md'
+          cd build && zip -qr ../lux-portfolio.zip lux-portfolio
+
+      - name: Publish the release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: lux-portfolio.zip
+          generate_release_notes: true
