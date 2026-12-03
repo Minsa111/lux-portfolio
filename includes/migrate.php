@@ -25,7 +25,8 @@ function luxport_legacy_post_types() {
 }
 
 function luxport_migrate_from_lux() {
-	if ( false !== get_option( 'luxport_version', false ) || false === get_option( 'lux_version', false ) ) {
+	// The old "lux_version" option only exists until the move is done (the move renames it).
+	if ( false === get_option( 'lux_version', false ) ) {
 		return;
 	}
 	// Run once, even if two requests arrive at the same moment.
@@ -36,6 +37,21 @@ function luxport_migrate_from_lux() {
 
 	global $wpdb;
 	$types = luxport_legacy_post_types();
+
+	// 0. If 2.x was switched on before the move ran, it may have added sample content and
+	//    "luxport_" options. Until the move, the real content still uses the old names, so
+	//    anything under the new names is leftover sample content: remove it first.
+	$in       = "'" . implode( "','", array_map( 'esc_sql', array_values( $types ) ) ) . "'";
+	$leftover = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type IN ($in)" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- fixed internal names.
+	foreach ( $leftover as $pid ) {
+		wp_delete_post( $pid, true );
+	}
+	$new_names = $wpdb->get_col( $wpdb->prepare( "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s", $wpdb->esc_like( 'luxport_' ) . '%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+	foreach ( $new_names as $name ) {
+		delete_option( $name );
+	}
+	wp_cache_delete( 'alloptions', 'options' );
+	wp_cache_delete( 'notoptions', 'options' );
 
 	// 1. Options: lux_settings, lux_settings_en, lux_version, lux_seeded, … → luxport_…
 	$names = $wpdb->get_col( $wpdb->prepare( "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s", $wpdb->esc_like( 'lux_' ) . '%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
@@ -85,6 +101,7 @@ function luxport_migrate_from_lux() {
 	}
 
 	update_option( 'luxport_legacy_shortcodes', 1 );
+	update_option( 'luxport_migrated_notice', count( $leftover ) );
 	update_option( 'luxport_flush_rewrites', 1 );
 	if ( false === get_option( 'luxport_version', false ) ) {
 		// No version stored under the old name: treat the site as fully up to date with the old releases.
@@ -112,3 +129,17 @@ function luxport_legacy_shortcode_aliases() {
 	}
 }
 add_action( 'init', 'luxport_legacy_shortcode_aliases', 99 );
+
+/** One-time confirmation in the admin that the move from 1.x is done. */
+function luxport_migrated_notice() {
+	$removed = get_option( 'luxport_migrated_notice', false );
+	if ( false === $removed || ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+	delete_option( 'luxport_migrated_notice' );
+	echo '<div class="notice notice-success is-dismissible"><p><strong>Lux Portfolio 2:</strong> '
+		. esc_html__( 'your settings, projects, services, FAQ, locations, menus and shortcodes were moved to the new version.', 'lux-portfolio' )
+		. ( (int) $removed ? ' ' . esc_html( sprintf( '(%d leftover sample items from an earlier activation were removed.)', (int) $removed ) ) : '' )
+		. ' ' . esc_html__( 'If you use a page cache, purge it now.', 'lux-portfolio' ) . '</p></div>';
+}
+add_action( 'admin_notices', 'luxport_migrated_notice' );

@@ -93,6 +93,8 @@ function luxport_require_assets() {
 
 register_activation_hook( __FILE__, 'luxport_activate' );
 function luxport_activate() {
+	// Sites on 1.x: move their data to the new names first, so nothing is seeded on top of it.
+	luxport_migrate_from_lux();
 	luxport_register_post_types();
 	luxport_seed_content();
 	update_option( 'luxport_version', LUXPORT_VERSION );
