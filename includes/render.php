@@ -1677,8 +1677,10 @@ function luxport_cv_button( $style = 'ghost', $label = '' ) {
 	}
 	$file  = sanitize_file_name( wp_basename( $url ) );
 	$style = in_array( $style, array( 'primary', 'ghost' ), true ) ? $style : 'ghost';
-	return '<a class="lux-btn ' . esc_attr( $style ) . ' lux-cv-btn" href="' . esc_url( $url ) . '" download="' . esc_attr( $file ) . '" target="_blank" rel="noopener" type="application/pdf">'
-		. luxport_svg( 'download' ) . '<span>' . esc_html( $label ) . '</span>'
+	$open  = ! isset( $o['cv_new_tab'] ) || ! empty( $o['cv_new_tab'] );
+	$attrs = $open ? ' target="_blank" rel="noopener"' : ' download="' . esc_attr( $file ) . '"';
+	return '<a class="lux-btn ' . esc_attr( $style ) . ' lux-cv-btn" href="' . esc_url( $url ) . '"' . $attrs . ' type="application/pdf">'
+		. luxport_svg( $open ? 'arrow-up-right' : 'download' ) . '<span>' . esc_html( $label ) . '</span>'
 		. ( $meta ? '<small class="lux-cv-meta">' . esc_html( $meta ) . '</small>' : '' ) . '</a>';
 }
 
