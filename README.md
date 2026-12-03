@@ -37,4 +37,4 @@ Version 2.0.0 renames everything from `lux_` to `luxport_`. On the first page lo
 
 ## License
 
-GPL-2.0-or-later.
+GPL-3.0-or-later. See [LICENSE](LICENSE).
