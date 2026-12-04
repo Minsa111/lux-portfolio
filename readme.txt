@@ -4,7 +4,7 @@ Tags: portfolio, personal website, freelancer, case study, elementor
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 2.0.1
+Stable tag: 2.0.2
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -75,6 +75,9 @@ Give any Elementor container the CSS class "lux" and use the lux- classes inside
 * GitHub (api.github.com): the WordPress admin checks the plugin's GitHub repository for new releases, at most every 6 hours. Only the request itself is sent, no site data. GitHub's privacy statement: https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement
 
 == Changelog ==
+
+= 2.0.2 =
+* More even spacing around the CV button in the About section.
 
 = 2.0.1 =
 * CV button opens the PDF in a new tab by default (Profile & Settings → CV download → "Open the PDF in a new browser tab"; untick to download instead).

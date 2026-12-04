@@ -590,7 +590,8 @@ body .lux a.lux-svp-card:hover{border-color:var(--p2);box-shadow:0 0 34px rgba(2
 /* 1.18 — CV download button */
 .lux-cv-btn .lux-svg{margin:0 !important;width:1.05em;height:1.05em}
 .lux-cv-meta{font-size:12px;opacity:.65;font-weight:400;margin-left:2px}
-.lux-about-cv{margin:22px 0 0}
+.lux-about-cv{margin:-18px 0 30px}
+.lux-about-more+.lux-about-cv{margin-top:-10px}
 .lux-cv-wrap{margin:16px 0}
 
 /* 1.19 — Services mega menu (same look as the portfolio mega menu) */
