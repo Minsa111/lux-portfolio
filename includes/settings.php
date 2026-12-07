@@ -217,6 +217,17 @@ function luxport_settings_schema() {
 				'cp_hours'      => array( 'Working hours (optional, e.g. Mon–Sat, 09:00–18:00 WIB)', 'text', '' ),
 			),
 		),
+		'e404'       => array(
+			'title'  => __( 'Page not found (404)', 'lux-portfolio' ),
+			'fields' => array(
+				'e404_on'        => array( 'Use the Lux Portfolio design for "page not found" (404) pages', 'checkbox', 1 ),
+				'e404_eyebrow'   => array( 'Small label', 'text', 'Error 404' ),
+				'e404_title'     => array( 'H1 heading', 'text', 'This page' ),
+				'e404_highlight' => array( 'H1 glowing words', 'text', 'went missing' ),
+				'e404_lead'      => array( 'Text', 'textarea', "The page you're looking for doesn't exist or has moved. Try one of the links below, or get in touch and I'll help you find it." ),
+				'e404_suggest'   => array( 'Heading above the suggested links', 'text', 'Maybe you were looking for' ),
+			),
+		),
 		'cv'         => array(
 			'title'  => __( 'CV download [luxport_cv_button]', 'lux-portfolio' ),
 			'fields' => array(
