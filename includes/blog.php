@@ -311,6 +311,73 @@ function luxport_blog_category_redirect() {
 }
 add_action( 'template_redirect', 'luxport_blog_category_redirect', 5 );
 
+/* ---------- Old permalinks (/%category%/%postname%/) → new ones ---------- */
+
+/** Request path relative to the site root, without slashes or the Polylang language prefix. */
+function luxport_blog_request_path() {
+	$uri  = isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+	$path = trim( (string) wp_parse_url( $uri, PHP_URL_PATH ), '/' );
+	$base = trim( (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH ), '/' );
+	if ( '' !== $base && 0 === strpos( $path . '/', $base . '/' ) ) {
+		$path = trim( substr( $path, strlen( $base ) ), '/' );
+	}
+	if ( function_exists( 'pll_languages_list' ) ) {
+		$langs = (array) pll_languages_list( array( 'fields' => 'slug' ) );
+		if ( $langs ) {
+			$path = preg_replace( '#^(?:' . implode( '|', array_map( 'preg_quote', $langs ) ) . ')(?:/|$)#', '', $path );
+		}
+	}
+	return rawurldecode( trim( $path, '/' ) );
+}
+
+/**
+ * 404 on an old URL → 301 to the new one.
+ * /tips-website/{slug}/ → the post's permalink (/blog/{slug}/), only if a published post with that slug exists.
+ * /category/tips-website/ → the blog page.
+ */
+function luxport_blog_old_permalink_redirect() {
+	if ( ! is_404() ) {
+		return;
+	}
+	$cats = array_filter( array_map( 'sanitize_title', luxport_blog_redirect_categories() ) );
+	if ( ! $cats ) {
+		return;
+	}
+	$path = luxport_blog_request_path();
+	$alt  = implode( '|', array_map( 'preg_quote', $cats ) );
+
+	// /category/tips-website/ (also /category/tips-website/page/2/).
+	if ( preg_match( '#^category/(?:' . $alt . ')(?:/page/\d+)?$#', $path ) ) {
+		$url = luxport_blog_page_url();
+		if ( $url ) {
+			wp_safe_redirect( $url, 301 );
+			exit;
+		}
+		return;
+	}
+
+	// /tips-website/{slug}/ (or /tips-website/sub-category/{slug}/).
+	if ( ! preg_match( '#^(?:' . $alt . ')(?:/[^/]+)*/([^/]+)$#', $path, $m ) ) {
+		return;
+	}
+	$posts = get_posts(
+		array(
+			'name'             => sanitize_title( $m[1] ),
+			'post_type'        => 'post',
+			'post_status'      => 'publish',
+			'posts_per_page'   => 1,
+			'lang'             => '', // Polylang: any language.
+			'suppress_filters' => false,
+			'no_found_rows'    => true,
+		)
+	);
+	if ( $posts ) {
+		wp_safe_redirect( get_permalink( $posts[0] ), 301 );
+		exit;
+	}
+}
+add_action( 'template_redirect', 'luxport_blog_old_permalink_redirect', 1 );
+
 /* ---------- Yoast content analysis for shortcode-only pages ---------- */
 
 /** All Lux Portfolio shortcodes in a post's content, rendered to HTML (scripts and styles removed). */
@@ -365,7 +432,15 @@ function luxport_register_rest_rendered() {
 			'permission_callback' => function ( $req ) {
 				return current_user_can( 'edit_post', (int) $req['id'] );
 			},
-			'args'                => array( 'id' => array( 'validate_callback' => 'is_numeric' ) ),
+			'args'                => array(
+				'id' => array(
+					// Closure, not 'is_numeric': WP passes ($value, $request, $param) and PHP 8 rejects extra args to internal functions.
+					'validate_callback' => function ( $value ) {
+						return is_numeric( $value );
+					},
+					'sanitize_callback' => 'absint',
+				),
+			),
 		)
 	);
 }
