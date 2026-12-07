@@ -5,6 +5,8 @@
  * The rendered HTML comes from /wp-json/luxport/v1/rendered/{post ID}. In the text Yoast
  * analyses (only there; nothing is saved), every luxport_/lux_ shortcode is removed and the
  * rendered HTML goes where the first one was, so the "first paragraph" is the real intro.
+ * Breadcrumbs, eyebrows, backgrounds, scripts, styles and SVGs are stripped from that copy.
+ * Yoast only accepts a modification once the plugin is "ready": register → ready → modify.
  */
 ( function ( $, wp ) {
 	'use strict';
@@ -12,6 +14,7 @@
 	var SHORTCODE = /\[\/?(?:luxport|lux)_[^\]]*\]/g;
 	var RETRY_MS = 250;
 	var RETRY_MAX_MS = 10000;
+	var STRIP = 'nav.lux-crumbs, .lux-eyebrow, .lux-bg, .lux-cursor, script, style, svg';
 
 	var rendered = '';
 	var loaded = false;   // First fetch finished.
@@ -60,9 +63,22 @@
 		} );
 	}
 
+	/** Registers the integration (status "loading") once, so Yoast waits for the fetch. */
+	function registerPluginOnce( app ) {
+		if ( pluginEntry( app ) ) {
+			return true;
+		}
+		try {
+			return false !== app.registerPlugin( NAME, { status: 'loading' } );
+		} catch ( e ) {
+			return false;
+		}
+	}
+
 	/**
-	 * Registers the plugin and the modification if they are missing (idempotent).
-	 * Returns true when the modification is present in app.pluggable.modifications.content.
+	 * Yoast rejects registerModification() until the plugin's status is "ready"
+	 * (_validateOrigin), so the order is: registerPlugin → pluginReady → registerModification.
+	 * Idempotent; returns true when the modification is in app.pluggable.modifications.content.
 	 */
 	function ensure() {
 		var app = getApp();
@@ -72,32 +88,50 @@
 		if ( isRegistered( app ) ) {
 			return true;
 		}
+		if ( ! registerPluginOnce( app ) ) {
+			return false;
+		}
 		try {
-			if ( ! pluginEntry( app ) ) {
-				app.registerPlugin( NAME, { status: 'loading' } );
+			var entry = pluginEntry( app );
+			if ( entry && entry.status !== 'ready' ) {
+				app.pluginReady( NAME );
 			}
-			app.registerModification( 'content', modify, NAME, 5 );
+			if ( false === app.registerModification( 'content', modify, NAME, 5 ) ) {
+				return false;
+			}
 		} catch ( e ) {
 			return false;
 		}
 		if ( ! isRegistered( app ) ) {
 			return false;
 		}
-		// Registered (again): make Yoast re-run the analysis with it.
-		if ( loaded ) {
-			reanalyse( app );
-		}
+		reanalyse( app );
 		return true;
 	}
 
 	function reanalyse( app ) {
-		var entry = pluginEntry( app );
 		try {
-			if ( ! entry || entry.status !== 'ready' ) {
-				app.pluginReady( NAME );
-			}
 			app.pluginReloaded( NAME );
 		} catch ( e ) {}
+	}
+
+	/** Analysis copy only: drop chrome that would become Yoast's "first paragraph". */
+	function clean( html ) {
+		if ( ! html || typeof window.DOMParser !== 'function' ) {
+			return html || '';
+		}
+		try {
+			var doc = new window.DOMParser().parseFromString( '<!DOCTYPE html><html><body>' + html + '</body></html>', 'text/html' );
+			var junk = doc.body.querySelectorAll( STRIP );
+			for ( var i = 0; i < junk.length; i++ ) {
+				if ( junk[ i ].parentNode ) {
+					junk[ i ].parentNode.removeChild( junk[ i ] );
+				}
+			}
+			return doc.body.innerHTML.trim();
+		} catch ( e ) {
+			return html;
+		}
 	}
 
 	function postId() {
@@ -120,10 +154,14 @@
 	function finish() {
 		loaded = true;
 		loading = false;
-		ensure();
 		var app = getApp();
-		if ( app && isRegistered( app ) ) {
-			reanalyse( app );
+		if ( ! app ) {
+			return;
+		}
+		if ( isRegistered( app ) ) {
+			reanalyse( app ); // Re-run with the fetched HTML.
+		} else {
+			ensure(); // ready → registerModification → pluginReloaded.
 		}
 	}
 
@@ -133,12 +171,11 @@
 		}
 		var id = postId();
 		if ( ! id ) {
-			finish();
-			return;
+			return; // Editor not ready yet; the retry loop calls load() again.
 		}
 		loading = true;
 		wp.apiFetch( { path: '/luxport/v1/rendered/' + id } ).then( function ( res ) {
-			rendered = ( res && res.html ) ? String( res.html ) : '';
+			rendered = ( res && res.html ) ? clean( String( res.html ) ) : '';
 		} ).catch( function () {
 			rendered = '';
 		} ).then( finish );
@@ -172,9 +209,14 @@
 		var waited = 0;
 		retryTimer = setInterval( function () {
 			waited += RETRY_MS;
-			var ok = ensure();
-			if ( ok && ! loaded ) {
-				load();
+			var app = getApp();
+			if ( app ) {
+				registerPluginOnce( app );
+				if ( loaded ) {
+					ensure(); // Re-adds the modification if Yoast reset its pluggable.
+				} else {
+					load();
+				}
 			}
 			if ( waited >= RETRY_MAX_MS ) {
 				clearInterval( retryTimer );
@@ -184,8 +226,14 @@
 	}
 
 	function init() {
-		if ( ensure() && ! loaded ) {
-			load();
+		var app = getApp();
+		if ( app ) {
+			registerPluginOnce( app ); // Status "loading" until the fetch is done.
+			if ( loaded ) {
+				ensure();
+			} else {
+				load();
+			}
 		}
 		watchSaves();
 		retry(); // Also catches Yoast resetting its pluggable shortly after start-up.

@@ -4,7 +4,7 @@ Tags: portfolio, personal website, freelancer, case study, elementor
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 2.0.7
+Stable tag: 2.0.8
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -76,6 +76,10 @@ Give any Elementor container the CSS class "lux" and use the lux- classes inside
 * GitHub (api.github.com): the WordPress admin checks the plugin's GitHub repository for new releases, at most every 6 hours. Only the request itself is sent, no site data. GitHub's privacy statement: https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement
 
 == Changelog ==
+
+= 2.0.8 =
+* Fix: Yoast rejected the content modification because it was registered while the integration was still "loading". The order is now registerPlugin → fetch → pluginReady → registerModification (return value checked) → pluginReloaded, and it is re-added if Yoast resets its pluggable.
+* Yoast analysis copy no longer includes breadcrumbs, eyebrows, backgrounds, the cursor, scripts, styles or SVGs, so the first paragraph is the page's real intro.
 
 = 2.0.7 =
 * Fix: Yoast content analysis now reliably sees the rendered shortcodes. The modification is verified in Yoast's pluggable after registering and re-registered if Yoast resets it (retries for up to 10 seconds, never registered twice).
