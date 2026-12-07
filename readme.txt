@@ -4,7 +4,7 @@ Tags: portfolio, personal website, freelancer, case study, elementor
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 2.0.6
+Stable tag: 2.0.7
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -76,6 +76,10 @@ Give any Elementor container the CSS class "lux" and use the lux- classes inside
 * GitHub (api.github.com): the WordPress admin checks the plugin's GitHub repository for new releases, at most every 6 hours. Only the request itself is sent, no site data. GitHub's privacy statement: https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement
 
 == Changelog ==
+
+= 2.0.7 =
+* Fix: Yoast content analysis now reliably sees the rendered shortcodes. The modification is verified in Yoast's pluggable after registering and re-registered if Yoast resets it (retries for up to 10 seconds, never registered twice).
+* Change: in the text Yoast analyses, shortcodes are replaced by the rendered HTML in place (at the first shortcode's position) instead of appended, so the first paragraph is the page's real intro.
 
 = 2.0.6 =
 * Fix: fatal error (500) on the /luxport/v1/rendered/{id} REST endpoint under PHP 8 (validate_callback used an internal function).

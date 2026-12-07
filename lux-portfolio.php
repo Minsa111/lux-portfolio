@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Lux Portfolio
  * Description:       A glowing purple/pink portfolio for web developers and freelancers: hero, about, experience, projects with case study pages, services, FAQ, contact form, service and location pages, header with mega menus and footer. Works with Elementor and Polylang. Use [luxport_portfolio] or the section shortcodes on any page.
- * Version:           2.0.6
+ * Version:           2.0.7
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Plugin URI:        https://github.com/Minsa111/lux-portfolio
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'LUXPORT_VERSION', '2.0.6' );
+define( 'LUXPORT_VERSION', '2.0.7' );
 define( 'LUXPORT_FILE', __FILE__ );
 define( 'LUXPORT_DIR', plugin_dir_path( __FILE__ ) );
 define( 'LUXPORT_URL', plugin_dir_url( __FILE__ ) );
