@@ -649,6 +649,9 @@ function luxport_template_include( $template ) {
 		return LUXPORT_DIR . 'templates/portfolio-index.php';
 	}
 	$o = luxport_get_settings();
+	if ( is_404() && ! empty( $o['e404_on'] ) ) {
+		return LUXPORT_DIR . 'templates/404.php';
+	}
 	if ( 'posts' === $o['work_source'] && $o['work_category'] && is_category( sanitize_title( $o['work_category'] ) ) ) {
 		return LUXPORT_DIR . 'templates/portfolio-index.php';
 	}
@@ -1702,4 +1705,52 @@ function luxport_wa_hello( $with_name, $without_name, $subject ) {
 	$o    = luxport_get_settings();
 	$name = luxport_first_alt() ? luxport_first_alt() : trim( (string) $o['person_name'] );
 	return $name ? sprintf( luxport_t( $with_name ), $name, $subject ) : sprintf( luxport_t( $without_name ), $subject );
+}
+
+
+/* ---------- 404 page ---------- */
+
+/** The "page not found" page: a big 404, a short message, buttons and suggested links. */
+function luxport_html_404() {
+	$o       = luxport_get_settings();
+	$home    = function_exists( 'pll_home_url' ) ? pll_home_url() : home_url( '/' );
+	$work    = get_post_type_archive_link( 'luxport_project' );
+	$work    = $work ? $work : trailingslashit( $home ) . '#lux-work';
+	$contact = trim( (string) $o['contact_url'] ) ? luxport_contact_link() : trailingslashit( $home ) . '#lux-contact';
+
+	$h  = '<div class="lux-wrap lux-404">';
+	$h .= '<div class="lux-404-code lux-shine" aria-hidden="true">404</div>';
+	$h .= '<div class="lux-r"><div class="lux-eyebrow">' . esc_html( $o['e404_eyebrow'] ) . '</div>';
+	$h .= '<h1>' . luxport_heading( $o['e404_title'], $o['e404_highlight'] ) . '</h1>';
+	if ( $o['e404_lead'] ) {
+		$h .= '<p class="lux-404-lead">' . esc_html( $o['e404_lead'] ) . '</p>';
+	}
+	$h .= '<div class="lux-cta lux-cta-center">';
+	$h .= '<a class="lux-btn primary" href="' . esc_url( $home ) . '">' . esc_html( luxport_t( 'Back to home' ) ) . ' ' . luxport_svg( 'arrow-right' ) . '</a>';
+	$h .= '<a class="lux-btn ghost" href="' . esc_url( $work ) . '">' . esc_html( luxport_t( 'See my work' ) ) . '</a>';
+	$h .= '<a class="lux-btn ghost" href="' . esc_url( $contact ) . '">' . esc_html( luxport_t( 'Contact me' ) ) . '</a>';
+	$h .= '</div></div>';
+
+	// Suggested links: each service's own page, plus About, Portfolio and Contact.
+	$links = array();
+	if ( function_exists( 'luxport_service_pages_all' ) ) {
+		foreach ( luxport_service_pages_all() as $s ) {
+			if ( ! empty( $s['url'] ) ) {
+				$links[] = array( luxport_header_url( $s['url'] ), $s['title'], luxport_service_svg( $s['icon'] ) );
+			}
+		}
+	}
+	if ( trim( (string) $o['about_more_url'] ) ) {
+		$links[] = array( luxport_header_url( $o['about_more_url'] ), luxport_t( 'About me' ), luxport_svg( 'spark' ) );
+	}
+	$links[] = array( $work, luxport_t( 'Portfolio' ), luxport_svg( 'briefcase' ) );
+	$links[] = array( $contact, luxport_t( 'Contact me' ), luxport_svg( 'chat' ) );
+
+	$h .= '<div class="lux-404-links lux-r"><div class="lux-eyebrow">' . esc_html( $o['e404_suggest'] ) . '</div><ul>';
+	foreach ( $links as $l ) {
+		$h .= '<li><a href="' . esc_url( $l[0] ) . '"><span class="lux-404-ico" aria-hidden="true">' . $l[2] . '</span><span>' . esc_html( $l[1] ) . '</span>' . luxport_svg( 'arrow-right' ) . '</a></li>';
+	}
+	$h .= '</ul></div></div>';
+
+	return luxport_wrap( $h, 'lux-404' );
 }
