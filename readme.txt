@@ -4,7 +4,7 @@ Tags: portfolio, personal website, freelancer, case study, elementor
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 2.0.5
+Stable tag: 2.0.6
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -76,6 +76,10 @@ Give any Elementor container the CSS class "lux" and use the lux- classes inside
 * GitHub (api.github.com): the WordPress admin checks the plugin's GitHub repository for new releases, at most every 6 hours. Only the request itself is sent, no site data. GitHub's privacy statement: https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement
 
 == Changelog ==
+
+= 2.0.6 =
+* Fix: fatal error (500) on the /luxport/v1/rendered/{id} REST endpoint under PHP 8 (validate_callback used an internal function).
+* New: 301 redirects from the old /%category%/%postname%/ permalinks: a 404 on /tips-website/{slug}/ goes to the post's new URL (only if a published post with that slug exists), and /category/tips-website/ goes to the blog page.
 
 = 2.0.5 =
 * New [luxport_blog] shortcode: blog page with hero, responsive post cards (featured image, category, title, excerpt, Indonesian date, read time), pagination, contact section with a blended background, and CollectionPage + ItemList schema (merged into Yoast's own WebPage node when Yoast is active).
