@@ -4,7 +4,7 @@ Tags: portfolio, personal website, freelancer, case study, elementor
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 2.0.4
+Stable tag: 2.0.5
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -51,6 +51,7 @@ Your settings, photos, projects and other content live in the WordPress database
 [luxport_service_page service="web-development"]  one service's page (keys: web-development, seo, digital-marketing, website-care, or the key you give a service). Short versions: [luxport_service_web_development] [luxport_service_seo] [luxport_service_digital_marketing] [luxport_service_website_care]
 [luxport_locations]  the service areas page
 [luxport_location city="springfield"]  one city's page (add cities under Lux Portfolio → Locations)
+[luxport_blog posts_per_page="9" category="" contact="1" title="…" highlight="…" eyebrow="…" intro="…"]  blog page: hero, post cards (published posts in the current language, newest first, ?halaman=2 pagination), contact section and CollectionPage/ItemList schema
 [luxport_cv_button style="primary|ghost" label="…" align="center"]  Download CV button
 
 Section anchors for menus: /#lux-about /#lux-experience /#lux-work /#lux-services /#lux-faq /#lux-contact
@@ -75,6 +76,11 @@ Give any Elementor container the CSS class "lux" and use the lux- classes inside
 * GitHub (api.github.com): the WordPress admin checks the plugin's GitHub repository for new releases, at most every 6 hours. Only the request itself is sent, no site data. GitHub's privacy statement: https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement
 
 == Changelog ==
+
+= 2.0.5 =
+* New [luxport_blog] shortcode: blog page with hero, responsive post cards (featured image, category, title, excerpt, Indonesian date, read time), pagination, contact section with a blended background, and CollectionPage + ItemList schema (merged into Yoast's own WebPage node when Yoast is active).
+* Yoast SEO: in the block editor, pages that are only a Lux Portfolio shortcode (blog, location, service pages…) are now analysed using what the shortcode actually shows.
+* The "Tips Website" category archive redirects (301) to the /blog/ page (filters: luxport_blog_redirect_categories, luxport_blog_page_slug).
 
 = 2.0.4 =
 * New: "page not found" (404) page in the Lux Portfolio design, with buttons and links to your services, About, Portfolio and Contact. Texts in Profile & Settings → Page not found (404); switch it off there to use the theme's page.
