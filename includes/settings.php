@@ -192,7 +192,8 @@ function luxport_settings_schema() {
 				'svp_eyebrow'   => array( 'Small label (also the breadcrumb name)', 'text', 'Services' ),
 				'svp_title'     => array( 'Services overview — heading (before the glowing words)', 'text', 'Web development, SEO &' ),
 				'svp_highlight' => array( 'Heading glowing words', 'text', 'digital marketing' ),
-				'svp_lead'      => array( 'Intro paragraph', 'textarea', 'Everything your business needs online, from a fast website or online store to rankings on Google, ads that bring leads, and a website that stays safe. Pick a service to see what is included.' ),
+				'svp_lead'      => array( 'Intro paragraph (start with your main keyphrase)', 'textarea', 'Web development and SEO services for your business: from a fast website or online store to rankings on Google, ads that bring leads, and a website that stays safe.' ),
+				'svp_cards_title' => array( 'Heading above the service cards (H2)', 'text', 'Web development and SEO services' ),
 			),
 		),
 		'locations'  => array(
@@ -202,7 +203,11 @@ function luxport_settings_schema() {
 				'loc_eyebrow'   => array( 'Small label (also the breadcrumb name)', 'text', 'Service areas' ),
 				'loc_title'     => array( 'Service areas page — heading (before the glowing words)', 'text', 'Websites for businesses in' ),
 				'loc_highlight' => array( 'Heading glowing words', 'text', 'your city' ),
-				'loc_lead'      => array( 'Intro paragraph', 'textarea', 'I build websites, online stores and SEO for businesses in these areas. Pick your city to see how I can help.' ),
+				'loc_lead'      => array( 'Intro paragraph (start with your main keyphrase)', 'textarea', 'I am a web developer building websites, online stores and SEO for businesses in these areas, all done online. Pick your city to see how I can help.' ),
+				'loc_region_h2' => array( 'Region headings (%s = the region name set on each Location)', 'text', 'Web developer in %s' ),
+				'loc_steps_title' => array( 'Remote-work section: heading', 'text', 'How remote projects work' ),
+				'loc_steps'     => array( 'Remote-work section: steps, one per line as "Title | Text". The words Google Business Profile link to google.com/business.', 'textarea', "Chat & quote | Tell me about your business on WhatsApp or a video call and get a clear plan and price.\nBuild & review | Follow the progress on a preview link and send feedback from anywhere, at every stage.\nLaunch & local SEO | Your site goes live with SEO set up, and I help connect your Google Business Profile so nearby customers find you." ),
+				'loc_faq'       => array( 'Service areas FAQ, one per line as "Question | Answer" (also output as FAQPage schema). Empty = no FAQ.', 'textarea', "Do we need to meet in person? | No. Everything runs on WhatsApp, email and video calls, so we can work together from anywhere without travelling or scheduling meetings.\nHow long does a website take? | A company profile site usually takes 1–2 weeks and an online store 2–4 weeks, depending on the number of pages and how quickly the content is ready.\nCan you work with businesses outside these cities? | Yes. Because every project runs online, I work with businesses anywhere in Indonesia and abroad. The cities listed are simply where most of my clients are." ),
 			),
 		),
 		'contact_page' => array(

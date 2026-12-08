@@ -537,11 +537,17 @@ body .lux a.lux-loc-card:hover{border-color:var(--p2);box-shadow:0 0 30px rgba(2
 .lux-loc-card small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--p2)}
 .lux-loc-card strong{font-size:22px;font-weight:600}
 .lux-loc-card p{margin:0;font-size:14px;color:var(--mut);flex:1}
+.lux-loc-card p:has(+.lux-loc-need){flex:0 0 auto}
+.lux-loc-card .lux-loc-need{margin-top:4px;padding-top:10px;border-top:1px solid var(--line);font-size:13.5px;line-height:1.55}
+.lux-loc-steps-3 .lux-loc-step-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+.lux-loc-step-list p a{color:var(--p1);text-decoration:underline;text-underline-offset:3px}
+.lux-hub-img{margin:0 0 10px;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.lux-hub-img img{display:block;width:100%;height:auto}
 .lux-loc-card span{margin-top:8px;font-size:14px;color:var(--p1)}
 .lux-loc-group+.lux-loc-group{padding-top:0}
-@media (max-width:1000px){.lux-loc-step-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1000px){.lux-loc-step-list,.lux-loc-steps-3 .lux-loc-step-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:900px){.lux-loc-contact{grid-template-columns:1fr;gap:24px}}
-@media (max-width:600px){.lux-loc-step-list{grid-template-columns:1fr}.lux-loc-local-in{padding:26px 22px}}
+@media (max-width:600px){.lux-loc-step-list,.lux-loc-steps-3 .lux-loc-step-list{grid-template-columns:1fr}.lux-loc-local-in{padding:26px 22px}}
 
 /* ---------- Service pages [luxport_service_page] & [luxport_services_page] ---------- */
 .lux-loc-svc{margin:18px 0 0;font-size:16px;color:var(--mut)}
@@ -563,7 +569,8 @@ body .lux a.lux-svc-more:hover{color:var(--p2)}
 .lux-svp-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 body .lux .lux-svp-card{display:flex;flex-direction:column;gap:10px;padding:30px;border-radius:24px;border:1px solid var(--line);background:var(--card);color:var(--txt);transition:border-color .2s,box-shadow .2s,transform .2s}
 body .lux a.lux-svp-card:hover{border-color:var(--p2);box-shadow:0 0 34px rgba(236,72,153,.25);transform:translateY(-3px)}
-.lux-svp-card h2{font-size:clamp(22px,2.6vw,28px);margin:6px 0 0}
+.lux-svp-card h2,.lux-svp-card h3{font-size:clamp(22px,2.6vw,28px);margin:6px 0 0}
+.lux-svp-list-title{font-size:clamp(24px,3vw,32px);margin:0 0 22px}
 .lux-svp-card p{margin:0;color:var(--mut)}
 .lux-svp-card .lux-features{margin:6px 0 0}
 .lux-svp-more{margin-top:auto;padding-top:8px;font-size:15px;font-weight:500;color:var(--p1)}

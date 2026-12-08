@@ -183,19 +183,82 @@ function luxport_body_sections( $text ) {
 }
 
 /** Shared "how we work" block (also on the location pages). */
-function luxport_html_online_steps() {
-	$steps = array(
-		array( luxport_t( 'Chat' ), luxport_t( 'Tell me about your business on WhatsApp or a video call.' ) ),
-		array( luxport_t( 'Plan & quote' ), luxport_t( 'You get a clear plan, timeline and price before any work starts.' ) ),
-		array( luxport_t( 'Build & review' ), luxport_t( 'Follow the work on a preview link and send feedback at every stage.' ) ),
-		array( luxport_t( 'Launch & support' ), luxport_t( 'Your site goes live with SEO set up, and I show you how to manage it.' ) ),
+function luxport_html_online_steps( $args = array() ) {
+	$args  = wp_parse_args(
+		$args,
+		array(
+			'eyebrow'   => luxport_t( 'How we work' ),
+			'title'     => luxport_t( 'Fully online,' ),
+			'highlight' => luxport_t( 'from first chat to launch' ),
+			'steps'     => array(
+				array( luxport_t( 'Chat' ), luxport_t( 'Tell me about your business on WhatsApp or a video call.' ) ),
+				array( luxport_t( 'Plan & quote' ), luxport_t( 'You get a clear plan, timeline and price before any work starts.' ) ),
+				array( luxport_t( 'Build & review' ), luxport_t( 'Follow the work on a preview link and send feedback at every stage.' ) ),
+				array( luxport_t( 'Launch & support' ), luxport_t( 'Your site goes live with SEO set up, and I show you how to manage it.' ) ),
+			),
+		)
 	);
-	$h  = '<div class="lux-sec lux-loc-steps"><div class="lux-wrap"><div class="lux-r"><div class="lux-eyebrow">' . esc_html( luxport_t( 'How we work' ) ) . '</div>';
-	$h .= '<h2>' . luxport_heading( luxport_t( 'Fully online,' ), luxport_t( 'from first chat to launch' ) ) . '</h2></div><ol class="lux-loc-step-list">';
+	$steps = $args['steps'];
+	if ( ! $steps ) {
+		return '';
+	}
+	$cols = count( $steps ) < 4 ? ' lux-loc-steps-' . count( $steps ) : '';
+	$h    = '<div class="lux-sec lux-loc-steps' . $cols . '"><div class="lux-wrap"><div class="lux-r"><div class="lux-eyebrow">' . esc_html( $args['eyebrow'] ) . '</div>';
+	$h   .= '<h2>' . luxport_heading( $args['title'], $args['highlight'] ) . '</h2></div><ol class="lux-loc-step-list">';
 	foreach ( $steps as $i => $s ) {
-		$h .= '<li class="lux-r"><span class="lux-loc-num">' . ( $i + 1 ) . '</span><h3>' . esc_html( $s[0] ) . '</h3><p>' . esc_html( $s[1] ) . '</p></li>';
+		$h .= '<li class="lux-r"><span class="lux-loc-num">' . ( $i + 1 ) . '</span><h3>' . esc_html( $s[0] ) . '</h3><p>' . luxport_gbp_link( esc_html( $s[1] ) ) . '</p></li>';
 	}
 	return $h . '</ol></div></div>';
+}
+
+/** Links the words "Google Business Profile" (already escaped text) to Google's page. */
+function luxport_gbp_link( $escaped ) {
+	$url = (string) apply_filters( 'luxport_gbp_url', 'https://www.google.com/business/' );
+	return preg_replace( '/Google Business Profile/', '<a href="' . esc_url( $url ) . '" target="_blank" rel="noopener">Google Business Profile</a>', $escaped, 1 );
+}
+
+/** Optional illustration under a hero: [shortcode image="123"] (attachment ID, alt from the media library). */
+function luxport_hub_image( $id ) {
+	$id = absint( $id );
+	if ( ! $id || ! wp_attachment_is_image( $id ) ) {
+		return '';
+	}
+	$img = wp_get_attachment_image( $id, 'large', false, array( 'class' => 'lux-hub-img-el', 'decoding' => 'async', 'sizes' => '(max-width: 1200px) 100vw, 1200px' ) );
+	return $img ? '<div class="lux-wrap"><figure class="lux-hub-img lux-r">' . $img . '</figure></div>' : '';
+}
+
+/** FAQ block in the lux-faq style. $faqs = array of [question, answer]. */
+function luxport_html_faq_block( $faqs, $eyebrow = 'FAQ' ) {
+	if ( ! $faqs ) {
+		return '';
+	}
+	$h  = '<div class="lux-sec"><div class="lux-wrap lux-faq-wrap"><div class="lux-r lux-faq-head"><div class="lux-eyebrow">' . esc_html( $eyebrow ) . '</div>';
+	$h .= '<h2>' . luxport_heading( luxport_t( 'Frequently asked' ), luxport_t( 'questions' ) ) . '</h2></div><div class="lux-faq">';
+	foreach ( $faqs as $f ) {
+		$h .= '<details class="lux-faq-item lux-r"><summary><h3>' . esc_html( $f[0] ) . '</h3><i aria-hidden="true"></i></summary><div class="lux-faq-a"><p>' . esc_html( $f[1] ) . '</p></div></details>';
+	}
+	return $h . '</div></div></div>';
+}
+
+/** FAQPage JSON-LD for a page (respects the schema setting). */
+function luxport_faq_schema( $faqs ) {
+	$o = luxport_get_settings();
+	if ( ! $faqs || empty( $o['schema_enabled'] ) ) {
+		return '';
+	}
+	$url = is_singular() ? get_permalink() : home_url( '/' );
+	$q   = array();
+	foreach ( $faqs as $f ) {
+		$q[] = array( '@type' => 'Question', 'name' => $f[0], 'acceptedAnswer' => array( '@type' => 'Answer', 'text' => $f[1] ) );
+	}
+	$data = array(
+		'@context'   => 'https://schema.org',
+		'@type'      => 'FAQPage',
+		'@id'        => $url . '#faq',
+		'inLanguage' => 'id' === luxport_lang() ? 'id-ID' : 'en',
+		'mainEntity' => $q,
+	);
+	return '<script type="application/ld+json">' . wp_json_encode( $data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP ) . '</script>';
 }
 
 /** Quote form section; $preselect = a service title to choose in the form. */
@@ -437,8 +500,9 @@ function luxport_service_page_schema( $s, $faqs ) {
 
 /* ---------- [luxport_services_page] — the services overview ---------- */
 
-function luxport_html_services_overview() {
-	$o  = luxport_get_settings();
+function luxport_html_services_overview( $atts = array() ) {
+	$atts = shortcode_atts( array( 'image' => '' ), $atts, 'luxport_services_page' );
+	$o    = luxport_get_settings();
 	$h  = '<div class="lux-wrap lux-cp-hero">';
 	$h .= '<nav class="lux-crumbs" aria-label="Breadcrumb"><a href="' . esc_url( home_url( '/' ) ) . '">' . esc_html( luxport_t( 'Home' ) ) . '</a><span>/</span><em>' . esc_html( $o['svp_eyebrow'] ) . '</em></nav>';
 	$h .= '<div class="lux-r"><div class="lux-eyebrow">' . esc_html( $o['svp_eyebrow'] ) . '</div>';
@@ -448,13 +512,18 @@ function luxport_html_services_overview() {
 	}
 	$h .= '<p class="lux-loc-remote"><i aria-hidden="true"></i>' . esc_html( luxport_t( 'Every project runs online: WhatsApp, email and video calls. No meetings needed.' ) ) . '</p>';
 	$h .= '</div></div>';
+	$h .= luxport_hub_image( $atts['image'] );
 
-	$h .= '<div class="lux-sec"><div class="lux-wrap"><div class="lux-svp-list">';
+	$h .= '<div class="lux-sec"><div class="lux-wrap">';
+	if ( '' !== trim( (string) $o['svp_cards_title'] ) ) {
+		$h .= '<h2 class="lux-svp-list-title lux-r">' . esc_html( $o['svp_cards_title'] ) . '</h2>';
+	}
+	$h .= '<div class="lux-svp-list">';
 	foreach ( luxport_service_pages_all() as $s ) {
 		$tag  = $s['url'] ? 'a' : 'div';
 		$href = $s['url'] ? ' href="' . esc_url( luxport_header_url( $s['url'] ) ) . '"' : '';
 		$h   .= '<' . $tag . ' class="lux-svp-card lux-r"' . $href . '><div class="lux-ico" aria-hidden="true">' . luxport_service_svg( $s['icon'] ) . '</div>';
-		$h   .= '<h2>' . esc_html( $s['title'] ) . '</h2><p>' . esc_html( luxport_plain( $s['text'] ) ) . '</p>';
+		$h   .= '<h3>' . esc_html( $s['title'] ) . '</h3><p>' . esc_html( luxport_plain( $s['text'] ) ) . '</p>';
 		if ( $s['features'] ) {
 			$h .= '<ul class="lux-features">';
 			foreach ( array_slice( $s['features'], 0, 4 ) as $f ) {

@@ -152,12 +152,17 @@ function luxport_defaults_id() {
 		'svp_eyebrow'       => 'Layanan',
 		'svp_title'         => 'Jasa pembuatan website, SEO &',
 		'svp_highlight'     => 'digital marketing',
-		'svp_lead'          => 'Semua yang bisnis Anda butuhkan secara online, dari website dan toko online yang cepat, ranking di Google, iklan yang menghasilkan prospek, sampai website yang tetap aman. Pilih layanan untuk melihat apa saja yang termasuk.',
+		'svp_lead'          => 'Jasa pembuatan website dan SEO untuk bisnis Anda: dari website dan toko online yang cepat, ranking di Google, iklan yang menghasilkan prospek, sampai website yang tetap aman.',
+		'svp_cards_title'   => 'Layanan jasa pembuatan website dan SEO',
 		'loc_hub_url'       => '/area-layanan/',
 		'loc_eyebrow'       => 'Area layanan',
 		'loc_title'         => 'Jasa pembuatan website untuk bisnis di',
 		'loc_highlight'     => 'kota Anda',
-		'loc_lead'          => 'Saya membangun website, toko online, dan SEO untuk bisnis di area berikut. Pilih kota Anda untuk melihat bagaimana saya bisa membantu.',
+		'loc_lead'          => 'Saya menyediakan jasa pembuatan website untuk bisnis di area berikut: website company profile, toko online, dan SEO, semuanya dikerjakan online. Pilih kota Anda untuk melihat bagaimana saya bisa membantu.',
+		'loc_region_h2'     => 'Jasa pembuatan website di %s',
+		'loc_steps_title'   => 'Cara kerja jarak jauh',
+		'loc_steps'         => "Konsultasi & penawaran | Ceritakan bisnis Anda lewat WhatsApp atau video call, lalu terima rencana dan harga yang jelas.\nPengerjaan & revisi | Pantau progres lewat link preview dan kirim masukan dari mana saja di setiap tahap.\nLaunch & SEO lokal | Website online dengan SEO yang sudah diatur, dan saya bantu hubungkan Google Business Profile agar pelanggan di sekitar Anda menemukan bisnis Anda.",
+		'loc_faq'           => "Apakah harus bertemu langsung? | Tidak. Semua proses berjalan lewat WhatsApp, email, dan video call, jadi kita bisa bekerja sama dari mana saja tanpa perlu jadwal bertemu.\nBerapa lama pembuatan website? | Website company profile biasanya selesai dalam 1–2 minggu dan toko online 2–4 minggu, tergantung jumlah halaman dan kesiapan konten.\nApakah bisa melayani kota di luar daftar? | Bisa. Karena semua proyek berjalan online, saya melayani bisnis di seluruh Indonesia bahkan luar negeri. Kota dalam daftar hanyalah tempat sebagian besar klien saya berada.",
 		'footer_about'      => 'Web developer yang membangun website, toko online, dan aplikasi web yang cepat, lengkap dengan SEO agar mudah ditemukan.',
 	);
 }
@@ -216,6 +221,8 @@ function luxport_t( $text ) {
 		'Other service areas' => 'Area layanan lainnya',
 		'View page' => 'Lihat halaman',
 		'Not on the list?' => 'Kota Anda tidak ada?',
+		'Frequently asked' => 'Pertanyaan yang',
+		'questions' => 'sering diajukan',
 		'Let\'s talk anyway' => 'Tetap bisa kita diskusikan',
 		'Because every project runs online, I can work with businesses anywhere in Indonesia and abroad.' => 'Karena semua proyek berjalan online, saya bisa bekerja sama dengan bisnis di mana pun di Indonesia maupun luar negeri.',
 		'Hi %1$s, I have a business in %2$s and would like to talk about a website.' => 'Halo %1$s, saya punya usaha di %2$s dan ingin konsultasi soal website.',
@@ -320,7 +327,7 @@ add_filter( 'pll_get_post_types', 'luxport_pll_post_types', 10, 2 );
 
 /** Don't let Polylang copy translated texts between languages (links, images and gallery are fine to share). */
 function luxport_pll_copy_metas( $metas ) {
-	$own_language = array( '_luxport_company', '_luxport_location', '_luxport_type', '_luxport_start', '_luxport_end', '_luxport_skills', '_luxport_client', '_luxport_tags', '_luxport_role', '_luxport_duration', '_luxport_challenge', '_luxport_solution', '_luxport_results', '_luxport_quote', '_luxport_quote_by', '_luxport_features', '_luxport_price', '_yoast_wpseo_title', '_yoast_wpseo_metadesc', '_luxport_custom_html', '_luxport_loc_url', '_luxport_loc_province', '_luxport_loc_region', '_luxport_loc_h1', '_luxport_loc_card', '_luxport_loc_local', '_luxport_loc_areas', '_luxport_loc_faq', '_luxport_svc_url', '_luxport_svc_h1', '_luxport_svc_anchor', '_luxport_svc_lead', '_luxport_svc_body', '_luxport_svc_who', '_luxport_svc_tech', '_luxport_svc_faq' );
+	$own_language = array( '_luxport_company', '_luxport_location', '_luxport_type', '_luxport_start', '_luxport_end', '_luxport_skills', '_luxport_client', '_luxport_tags', '_luxport_role', '_luxport_duration', '_luxport_challenge', '_luxport_solution', '_luxport_results', '_luxport_quote', '_luxport_quote_by', '_luxport_features', '_luxport_price', '_yoast_wpseo_title', '_yoast_wpseo_metadesc', '_luxport_custom_html', '_luxport_loc_url', '_luxport_loc_province', '_luxport_loc_region', '_luxport_loc_h1', '_luxport_loc_card', '_luxport_loc_need', '_luxport_loc_local', '_luxport_loc_areas', '_luxport_loc_faq', '_luxport_svc_url', '_luxport_svc_h1', '_luxport_svc_anchor', '_luxport_svc_lead', '_luxport_svc_body', '_luxport_svc_who', '_luxport_svc_tech', '_luxport_svc_faq' );
 	return array_values( array_diff( (array) $metas, $own_language ) );
 }
 add_filter( 'pll_copy_post_metas', 'luxport_pll_copy_metas' );
