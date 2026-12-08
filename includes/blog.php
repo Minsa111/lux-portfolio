@@ -79,8 +79,8 @@ function luxport_blog_query( $atts, $paged = 1 ) {
 	if ( '' !== trim( (string) $atts['category'] ) ) {
 		$args['category_name'] = sanitize_title( $atts['category'] );
 	}
-	if ( function_exists( 'pll_current_language' ) && pll_current_language() ) {
-		$args['lang'] = pll_current_language();
+	if ( luxport_has_polylang() ) {
+		$args['lang'] = luxport_lang();
 	}
 	return new WP_Query( apply_filters( 'luxport_blog_query_args', $args, $atts ) );
 }
@@ -291,8 +291,8 @@ function luxport_blog_page_url() {
 		return '';
 	}
 	$id = $page->ID;
-	if ( function_exists( 'pll_get_post' ) && function_exists( 'pll_current_language' ) && pll_current_language() ) {
-		$tr = pll_get_post( $id, pll_current_language() );
+	if ( function_exists( 'pll_get_post' ) && luxport_has_polylang() ) {
+		$tr = pll_get_post( $id, luxport_lang() );
 		$id = $tr ? $tr : $id;
 	}
 	return get_permalink( $id );
@@ -407,19 +407,51 @@ function luxport_rest_rendered( WP_REST_Request $req ) {
 	if ( ! $post ) {
 		return new WP_Error( 'luxport_not_found', 'Not found', array( 'status' => 404 ) );
 	}
-	// Render in the page's own language.
-	if ( function_exists( 'pll_get_post_language' ) && function_exists( 'PLL' ) ) {
-		$lang = pll_get_post_language( $post->ID );
-		$pll  = PLL();
-		if ( $lang && isset( $pll->model ) && method_exists( $pll->model, 'get_language' ) ) {
-			$pll->curlang = $pll->model->get_language( $lang );
+
+	// Render in the post's own language, then put everything back (even on error).
+	$lang        = function_exists( 'pll_get_post_language' ) ? (string) pll_get_post_language( $post->ID ) : '';
+	$pll         = ( $lang && function_exists( 'PLL' ) ) ? PLL() : null;
+	$had_curlang = $pll && property_exists( $pll, 'curlang' );
+	$old_curlang = $had_curlang ? $pll->curlang : null;
+	$old_force   = isset( $GLOBALS['luxport_force_lang'] ) ? $GLOBALS['luxport_force_lang'] : null;
+	$switched    = false;
+
+	try {
+		if ( $lang ) {
+			$GLOBALS['luxport_force_lang'] = $lang;
+			if ( $pll && isset( $pll->model ) && method_exists( $pll->model, 'get_language' ) ) {
+				$language = $pll->model->get_language( $lang );
+				if ( $language ) {
+					$pll->curlang = $language;
+					$locale       = isset( $language->locale ) ? (string) $language->locale : '';
+					if ( $locale && function_exists( 'switch_to_locale' ) ) {
+						$switched = switch_to_locale( $locale );
+					}
+				}
+			}
+		}
+		$GLOBALS['post'] = $post; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+		setup_postdata( $post );
+		$html = luxport_rendered_shortcodes( $post );
+	} finally {
+		wp_reset_postdata();
+		if ( $switched ) {
+			restore_previous_locale();
+		}
+		if ( $pll && $lang ) {
+			if ( $had_curlang ) {
+				$pll->curlang = $old_curlang;
+			} else {
+				unset( $pll->curlang );
+			}
+		}
+		if ( null === $old_force ) {
+			unset( $GLOBALS['luxport_force_lang'] );
+		} else {
+			$GLOBALS['luxport_force_lang'] = $old_force;
 		}
 	}
-	$GLOBALS['post'] = $post; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
-	setup_postdata( $post );
-	$html = luxport_rendered_shortcodes( $post );
-	wp_reset_postdata();
-	return rest_ensure_response( array( 'html' => $html ) );
+	return rest_ensure_response( array( 'html' => $html, 'lang' => $lang ) );
 }
 
 function luxport_register_rest_rendered() {

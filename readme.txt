@@ -4,7 +4,7 @@ Tags: portfolio, personal website, freelancer, case study, elementor
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 2.0.9
+Stable tag: 2.0.10
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -76,6 +76,10 @@ Give any Elementor container the CSS class "lux" and use the lux- classes inside
 * GitHub (api.github.com): the WordPress admin checks the plugin's GitHub repository for new releases, at most every 6 hours. Only the request itself is sent, no site data. GitHub's privacy statement: https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement
 
 == Changelog ==
+
+= 2.0.10 =
+* Fix: the Yoast helper endpoint (/luxport/v1/rendered/{id}) rendered every page in the default language. It now switches to the post's language (Polylang language, locale and the plugin's own language) while rendering and restores everything afterwards, even on errors.
+* Fix: "Contact" appeared twice in the footer menu when the header menu already had a contact link.
 
 = 2.0.9 =
 * [luxport_locations]: descriptive region headings (setting "Region headings", e.g. "Web developer in %s"), an optional "What businesses here need" line under each city card (new Location field), a "How remote projects work" section (3 steps from settings, with "Google Business Profile" linked to google.com/business), an FAQ with FAQPage schema, and an optional image="ID" attribute.

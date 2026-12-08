@@ -928,6 +928,25 @@ function luxport_schema_jsonld( $include_faq = true ) {
 	return '<script type="application/ld+json">' . $json . '</script>';
 }
 
+/** Does a menu already link to this address (same path and #anchor) or carry this label? */
+function luxport_items_have_link( $items, $url, $label = '' ) {
+	$key = function ( $u ) {
+		$u = (string) $u;
+		return untrailingslashit( strtolower( (string) wp_parse_url( $u, PHP_URL_PATH ) ) ) . '#' . (string) wp_parse_url( $u, PHP_URL_FRAGMENT );
+	};
+	$want  = $key( $url );
+	$label = strtolower( trim( wp_strip_all_tags( (string) $label ) ) );
+	foreach ( (array) $items as $it ) {
+		if ( $key( isset( $it['url'] ) ? $it['url'] : '' ) === $want ) {
+			return true;
+		}
+		if ( '' !== $label && strtolower( trim( wp_strip_all_tags( (string) ( isset( $it['label'] ) ? $it['label'] : '' ) ) ) ) === $label ) {
+			return true;
+		}
+	}
+	return false;
+}
+
 /* ---------- site header: [luxport_header] (put it in the Ultimate Addons header template) ---------- */
 
 function luxport_header_items() {
@@ -1274,7 +1293,7 @@ function luxport_html_site_footer() {
 	}
 	if ( ! $items ) {
 		$items = luxport_header_items();
-		if ( $o['show_contact'] ) {
+		if ( $o['show_contact'] && ! luxport_items_have_link( $items, luxport_contact_link(), $o['contact_nav'] ) ) {
 			$items[] = array( 'label' => $o['contact_nav'], 'url' => luxport_contact_link() );
 		}
 	}
