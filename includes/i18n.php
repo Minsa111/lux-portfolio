@@ -20,6 +20,10 @@ function luxport_has_polylang() {
 
 /** Language of the page being shown: "id" or "en". */
 function luxport_lang() {
+	// Set while rendering a specific post in its own language (e.g. the Yoast helper endpoint).
+	if ( ! empty( $GLOBALS['luxport_force_lang'] ) ) {
+		return (string) $GLOBALS['luxport_force_lang'];
+	}
 	if ( luxport_has_polylang() ) {
 		$l = pll_current_language( 'slug' );
 		if ( $l ) {
