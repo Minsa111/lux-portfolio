@@ -4,7 +4,7 @@ Tags: portfolio, personal website, freelancer, case study, elementor
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 2.0.8
+Stable tag: 2.0.9
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -47,9 +47,9 @@ Your settings, photos, projects and other content live in the WordPress database
 [luxport_schema]  schema only, no visible output
 [luxport_header]  [luxport_footer]  site header and footer
 [luxport_about_page]  [luxport_contact_page faq="no"]
-[luxport_services_page]  overview of all services
+[luxport_services_page]  overview of all services (optional image="attachment ID" under the hero)
 [luxport_service_page service="web-development"]  one service's page (keys: web-development, seo, digital-marketing, website-care, or the key you give a service). Short versions: [luxport_service_web_development] [luxport_service_seo] [luxport_service_digital_marketing] [luxport_service_website_care]
-[luxport_locations]  the service areas page
+[luxport_locations]  the service areas page (optional image="attachment ID" under the hero)
 [luxport_location city="springfield"]  one city's page (add cities under Lux Portfolio → Locations)
 [luxport_blog posts_per_page="9" category="" contact="1" title="…" highlight="…" eyebrow="…" intro="…"]  blog page: hero, post cards (published posts in the current language, newest first, ?halaman=2 pagination), contact section and CollectionPage/ItemList schema
 [luxport_cv_button style="primary|ghost" label="…" align="center"]  Download CV button
@@ -76,6 +76,11 @@ Give any Elementor container the CSS class "lux" and use the lux- classes inside
 * GitHub (api.github.com): the WordPress admin checks the plugin's GitHub repository for new releases, at most every 6 hours. Only the request itself is sent, no site data. GitHub's privacy statement: https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement
 
 == Changelog ==
+
+= 2.0.9 =
+* [luxport_locations]: descriptive region headings (setting "Region headings", e.g. "Web developer in %s"), an optional "What businesses here need" line under each city card (new Location field), a "How remote projects work" section (3 steps from settings, with "Google Business Profile" linked to google.com/business), an FAQ with FAQPage schema, and an optional image="ID" attribute.
+* [luxport_services_page]: an H2 above the service cards (setting), service cards now use H3, optional image="ID" attribute.
+* New default intro texts that start with the main keyphrase (only used where the setting was never saved).
 
 = 2.0.8 =
 * Fix: Yoast rejected the content modification because it was registered while the integration was still "loading". The order is now registerPlugin → fetch → pluginReady → registerModification (return value checked) → pluginReloaded, and it is re-added if Yoast resets its pluggable.

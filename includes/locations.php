@@ -40,6 +40,7 @@ function luxport_location_fields() {
 		'_luxport_loc_region'   => array( 'Group on the Service areas page, e.g. Jawa Timur', 'text' ),
 		'_luxport_loc_h1'       => array( 'Page heading (H1). Empty = "Jasa Pembuatan Website & SEO di {city}" / "Web Developer & SEO Services in {city}"', 'text' ),
 		'_luxport_loc_card'     => array( 'One line for the card on the Service areas page', 'text' ),
+		'_luxport_loc_need'     => array( 'What businesses in this city typically need (12–20 words, shown under the card; write a different line for every city)', 'text' ),
 		'_luxport_loc_local'    => array( 'About business in this city (shown under "Business in …")', 'textarea' ),
 		'_luxport_loc_areas'    => array( 'Nearby areas you also serve (comma separated)', 'text' ),
 		'_luxport_loc_faq'      => array( 'Local FAQ: one per line, "Question | Answer"', 'textarea' ),
@@ -161,6 +162,7 @@ function luxport_location_data( $key ) {
 			'region'   => $get( '_luxport_loc_region' ),
 			'h1'       => $get( '_luxport_loc_h1' ),
 			'card'     => $get( '_luxport_loc_card' ),
+			'need'     => $get( '_luxport_loc_need' ),
 			'local'    => $get( '_luxport_loc_local' ),
 			'areas'    => $get( '_luxport_loc_areas' ),
 			'faq'      => $get( '_luxport_loc_faq' ),
@@ -411,7 +413,8 @@ function luxport_location_schema( $c, $faqs ) {
 
 /* ---------- [luxport_locations] — the "Service areas" page ---------- */
 
-function luxport_html_locations_hub() {
+function luxport_html_locations_hub( $atts = array() ) {
+	$atts   = shortcode_atts( array( 'image' => '' ), $atts, 'luxport_locations' );
 	$o      = luxport_get_settings();
 	$groups = array();
 	foreach ( luxport_locations_all() as $c ) {
@@ -426,22 +429,48 @@ function luxport_html_locations_hub() {
 	}
 	$h .= '<p class="lux-loc-remote"><i aria-hidden="true"></i>' . esc_html( luxport_t( 'Every project runs online: WhatsApp, email and video calls. No meetings needed.' ) ) . '</p>';
 	$h .= '</div></div>';
+	$h .= function_exists( 'luxport_hub_image' ) ? luxport_hub_image( $atts['image'] ) : '';
+
+	$pattern = trim( (string) $o['loc_region_h2'] );
 	foreach ( $groups as $region => $cities ) {
-		$h .= '<div class="lux-sec lux-loc-group"><div class="lux-wrap"><h2 class="lux-r">' . esc_html( $region ) . '</h2><div class="lux-loc-grid">';
+		$title = ( '—' !== $region && false !== strpos( $pattern, '%s' ) ) ? sprintf( $pattern, $region ) : $region;
+		$h    .= '<div class="lux-sec lux-loc-group"><div class="lux-wrap"><h2 class="lux-r">' . esc_html( $title ) . '</h2><div class="lux-loc-grid">';
 		foreach ( $cities as $c ) {
 			$tag   = $c['url'] ? 'a' : 'div';
 			$href  = $c['url'] ? ' href="' . esc_url( luxport_header_url( $c['url'] ) ) . '"' : '';
 			$h    .= '<' . $tag . ' class="lux-loc-card lux-r"' . $href . '><small>' . esc_html( $c['province'] ) . '</small><strong>' . esc_html( $c['title'] ) . '</strong>';
 			$h    .= $c['card'] ? '<p>' . esc_html( $c['card'] ) . '</p>' : '';
+			$h    .= ! empty( $c['need'] ) ? '<p class="lux-loc-need">' . esc_html( $c['need'] ) . '</p>' : '';
 			$h    .= $c['url'] ? '<span>' . esc_html( luxport_t( 'View page' ) ) . ' ' . luxport_svg( 'arrow-right' ) . '</span>' : '';
 			$h    .= '</' . $tag . '>';
 		}
 		$h .= '</div></div></div>';
 	}
+
+	// How remote projects work.
+	$steps = luxport_location_faqs( $o['loc_steps'] );
+	if ( $steps && function_exists( 'luxport_html_online_steps' ) ) {
+		$h .= luxport_html_online_steps(
+			array(
+				'eyebrow'   => luxport_t( 'How we work' ),
+				'title'     => $o['loc_steps_title'],
+				'highlight' => '',
+				'steps'     => $steps,
+			)
+		);
+	}
+
+	// FAQ.
+	$faqs = luxport_location_faqs( $o['loc_faq'] );
+	if ( function_exists( 'luxport_html_faq_block' ) ) {
+		$h .= luxport_html_faq_block( $faqs );
+	}
+
 	$h .= '<div class="lux-sec"><div class="lux-wrap"><div class="lux-contact lux-r"><h2>' . luxport_heading( luxport_t( 'Not on the list?' ), luxport_t( 'Let\'s talk anyway' ) ) . '</h2>';
 	$h .= '<p class="lux-lead">' . esc_html( luxport_t( 'Because every project runs online, I can work with businesses anywhere in Indonesia and abroad.' ) ) . '</p>';
 	$h .= '<div class="lux-cta lux-cta-center"><a class="lux-btn primary" href="' . esc_url( luxport_contact_link() ) . '">' . esc_html( luxport_t( 'Get a quote' ) ) . ' ' . luxport_svg( 'arrow-right' ) . '</a></div></div></div></div>';
-	return luxport_wrap( $h, 'lux-locations' );
+	$schema = function_exists( 'luxport_faq_schema' ) ? luxport_faq_schema( $faqs ) : '';
+	return luxport_wrap( $h, 'lux-locations' ) . $schema;
 }
 
 add_shortcode( 'luxport_location', 'luxport_html_location_page' );
