@@ -65,7 +65,7 @@
 /* sections */
 .lux-sec{padding:90px 0}
 .lux-eyebrow{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--p2);margin-bottom:12px}
-.lux-sec h2{font-size:clamp(30px,4vw,46px);margin-bottom:18px}
+.lux-sec h1,.lux-sec h2{font-size:clamp(30px,4vw,46px);margin-bottom:18px}
 .lux-lead{color:var(--mut);max-width:620px;margin-bottom:46px}
 
 /* about */

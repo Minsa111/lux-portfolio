@@ -324,13 +324,14 @@ function luxport_html_experience() {
 	return $html;
 }
 
-function luxport_html_projects( $count = null ) {
+function luxport_html_projects( $count = null, $heading_tag = 'h2' ) {
+	$heading_tag = 'h1' === $heading_tag ? 'h1' : 'h2';
 	$o     = luxport_get_settings();
 	$count = null === $count ? (int) $o['work_count'] : (int) $count;
 	$items = luxport_portfolio_items( $count );
 	$html  = '<div class="lux-sec" id="lux-work"><div class="lux-wrap">';
 	$html .= '<div class="lux-r"><div class="lux-eyebrow">' . esc_html( $o['work_eyebrow'] ) . '</div>';
-	$html .= '<h2>' . luxport_heading( $o['work_title'], $o['work_highlight'] ) . '</h2>';
+	$html .= '<' . $heading_tag . '>' . luxport_heading( $o['work_title'], $o['work_highlight'] ) . '</' . $heading_tag . '>';
 	if ( $o['work_lead'] ) {
 		$html .= '<p class="lux-lead">' . esc_html( $o['work_lead'] ) . '</p>';
 	}
@@ -632,7 +633,7 @@ function luxport_case_schema( $p ) {
 function luxport_render_portfolio_index() {
 	$o  = luxport_get_settings();
 	$h  = '<div class="lux-wrap lux-cs-hero"><nav class="lux-crumbs" aria-label="Breadcrumb"><a href="' . esc_url( home_url( '/' ) ) . '">' . esc_html( $o['brand_name'] . $o['brand_accent'] ) . '</a><span>/</span><em>' . esc_html( $o['work_nav'] ) . '</em></nav></div>';
-	$h .= luxport_html_projects( 0 );
+	$h .= luxport_html_projects( 0, 'h1' ); // The portfolio index has no other heading, so this one is the page's H1.
 	if ( $o['show_contact'] ) {
 		$h .= luxport_html_contact();
 	}
