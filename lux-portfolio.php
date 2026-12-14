@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name:       Lux Portfolio
- * Description:       A glowing purple/pink portfolio for web developers and freelancers: hero, about, experience, projects with case study pages, services, FAQ, contact form, service and location pages, header with mega menus and footer. Works with Elementor and Polylang. Use [luxport_portfolio] or the section shortcodes on any page.
- * Version:           2.0.11
+ * Description:       A glowing portfolio (purple/pink by default, with more color themes, light themes and calmer layouts under Appearance) for web developers and freelancers: hero, about, experience, projects with case study pages, services, FAQ, contact form, service and location pages, header with mega menus and footer. Works with Elementor and Polylang. Use [luxport_portfolio] or the section shortcodes on any page.
+ * Version:           2.1.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Plugin URI:        https://github.com/Minsa111/lux-portfolio
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'LUXPORT_VERSION', '2.0.11' );
+define( 'LUXPORT_VERSION', '2.1.0' );
 define( 'LUXPORT_FILE', __FILE__ );
 define( 'LUXPORT_DIR', plugin_dir_path( __FILE__ ) );
 define( 'LUXPORT_URL', plugin_dir_url( __FILE__ ) );
@@ -27,6 +27,7 @@ require_once LUXPORT_DIR . 'includes/migrate.php';
 require_once LUXPORT_DIR . 'includes/i18n.php';
 require_once LUXPORT_DIR . 'includes/icons.php';
 require_once LUXPORT_DIR . 'includes/settings.php';
+require_once LUXPORT_DIR . 'includes/appearance.php';
 require_once LUXPORT_DIR . 'includes/post-types.php';
 require_once LUXPORT_DIR . 'includes/meta-boxes.php';
 require_once LUXPORT_DIR . 'includes/forms.php';
@@ -45,6 +46,7 @@ function luxport_enqueue_assets() {
 	$opts = luxport_get_settings();
 	wp_register_style( 'luxport-fonts', 'https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500&display=swap', array(), null );
 	wp_register_style( 'luxport-style', LUXPORT_URL . 'assets/lux-style.css', array( 'luxport-fonts' ), LUXPORT_VERSION );
+	wp_register_style( 'luxport-themes', LUXPORT_URL . 'assets/lux-themes.css', array( 'luxport-style' ), LUXPORT_VERSION );
 	// Deferred: it no longer blocks the page (kept normal inside the Elementor editor).
 	$in_editor = isset( $_GET['elementor-preview'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 	wp_register_script( 'luxport-script', LUXPORT_URL . 'assets/lux.js', array(), LUXPORT_VERSION, $in_editor ? true : array( 'in_footer' => true, 'strategy' => 'defer' ) );
@@ -52,6 +54,7 @@ function luxport_enqueue_assets() {
 
 	if ( ! empty( $opts['load_everywhere'] ) || ( is_404() && ! empty( $opts['e404_on'] ) ) ) {
 		wp_enqueue_style( 'luxport-style' );
+		wp_enqueue_style( 'luxport-themes' );
 		wp_enqueue_script( 'luxport-script' );
 	}
 }
@@ -89,6 +92,7 @@ add_filter( 'style_loader_tag', 'luxport_async_fonts', 10, 2 );
 /** Make sure assets are present whenever a shortcode renders (if "load everywhere" is off). */
 function luxport_require_assets() {
 	wp_enqueue_style( 'luxport-style' );
+	wp_enqueue_style( 'luxport-themes' );
 	wp_enqueue_script( 'luxport-script' );
 }
 
