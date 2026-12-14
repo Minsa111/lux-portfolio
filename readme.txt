@@ -4,7 +4,7 @@ Tags: portfolio, personal website, freelancer, case study, elementor
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 2.0.11
+Stable tag: 2.1.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -76,6 +76,12 @@ Give any Elementor container the CSS class "lux" and use the lux- classes inside
 * GitHub (api.github.com): the WordPress admin checks the plugin's GitHub repository for new releases, at most every 6 hours. Only the request itself is sent, no site data. GitHub's privacy statement: https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement
 
 == Changelog ==
+
+= 2.1.0 =
+* New: Lux Portfolio → Appearance. Pick a color theme (Purple glow, Ocean blue, Emerald, Sunset orange, Gold, Graphite, plus light themes Clean navy, Warm paper and Lilac), effects (full, subtle or none), layout (classic or editorial), corners (round, soft or square) and heading font (Space Grotesk, Inter or serif).
+* New: header logo for light themes, shown automatically when a light theme is active.
+* New: optional visitor design switch, a floating button that lets visitors flip to a second look (by default a calm, light, editorial version) with an optional one-time speech bubble. Links can force a look with ?design=alt or ?design=main.
+* Under the hood: the stylesheet's hard-coded purple/pink colors are now CSS variables (--g1, --g2, --g3, --surface, --bg-rgb, --ink and more), so every theme recolors glows, cards, header and footer. The default look is unchanged.
 
 = 2.0.11 =
 * SEO: the /portfolio/ index page now has an H1. Its "Recent projects" heading was an H2, which left the page without a main heading. It looks the same as before.

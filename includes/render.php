@@ -1156,7 +1156,8 @@ function luxport_html_site_header() {
 	$home = home_url( '/' );
 	$id   = 'lux-menu-' . wp_rand( 100, 999 );
 
-	$logo = $o['header_logo'] ? wp_get_attachment_image( (int) $o['header_logo'], 'medium', false, array( 'class' => 'lux-header-logo-img', 'alt' => $o['brand_name'] . $o['brand_accent'] ) ) : '';
+	$logo_attr = array( 'class' => 'lux-header-logo-img', 'alt' => $o['brand_name'] . $o['brand_accent'] );
+	$logo      = $o['header_logo'] ? luxport_appearance_logo( wp_get_attachment_image( (int) $o['header_logo'], 'medium', false, $logo_attr ), $logo_attr ) : '';
 	if ( ! $logo ) {
 		$logo = '<span class="lux-logo-dot" aria-hidden="true"></span><span class="lux-logo-text">' . esc_html( $o['brand_name'] ) . '<span>' . esc_html( $o['brand_accent'] ) . '</span></span>';
 	}

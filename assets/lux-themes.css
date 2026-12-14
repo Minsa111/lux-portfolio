@@ -1,0 +1,135 @@
+/* ===== Lux Portfolio appearance: color themes, effects, layouts, corners, fonts =====
+   Classes on <html>: lux-t-{theme} lux-light (light themes) lux-fx-{full|subtle|none} lux-l-{classic|editorial} lux-c-{round|soft|square} lux-f-{grotesk|inter|serif}. */
+
+html.lux-t-glow :is(.lux,.lux-header,.lux-sitefoot){--p1:#a855f7;--p2:#ec4899;--p3:#7c3aed;--g1:168,85,247;--g2:236,72,153;--g3:124,58,237;--bg:#0b0614;--bg-rgb:11,6,20;--surface:#130a22;--surface-rgb:19,10,34;--card:rgba(255,255,255,.05);--line:rgba(255,255,255,.1);--txt:#f4ecff;--mut:#b9a8d6;--soft:#e9d5ff;--ink:255,255,255}
+html.lux-t-ocean :is(.lux,.lux-header,.lux-sitefoot){--p1:#38bdf8;--p2:#22d3ee;--p3:#2563eb;--g1:56,189,248;--g2:34,211,238;--g3:37,99,235;--bg:#04101f;--bg-rgb:4,16,31;--surface:#0a1a2f;--surface-rgb:10,26,47;--card:rgba(255,255,255,.05);--line:rgba(255,255,255,.1);--txt:#eaf6ff;--mut:#9fb4cc;--soft:#cffafe;--ink:255,255,255}
+html.lux-t-emerald :is(.lux,.lux-header,.lux-sitefoot){--p1:#34d399;--p2:#10b981;--p3:#047857;--g1:52,211,153;--g2:16,185,129;--g3:4,120,87;--bg:#04130d;--bg-rgb:4,19,13;--surface:#0a2018;--surface-rgb:10,32,24;--card:rgba(255,255,255,.05);--line:rgba(255,255,255,.1);--txt:#ecfdf5;--mut:#9cc5b3;--soft:#d1fae5;--ink:255,255,255}
+html.lux-t-sunset :is(.lux,.lux-header,.lux-sitefoot){--p1:#fb923c;--p2:#f43f5e;--p3:#ea580c;--g1:251,146,60;--g2:244,63,94;--g3:234,88,12;--bg:#140806;--bg-rgb:20,8,6;--surface:#22100b;--surface-rgb:34,16,11;--card:rgba(255,255,255,.05);--line:rgba(255,255,255,.1);--txt:#fff4ed;--mut:#d3b2a3;--soft:#ffedd5;--ink:255,255,255}
+html.lux-t-gold :is(.lux,.lux-header,.lux-sitefoot){--p1:#fbbf24;--p2:#f59e0b;--p3:#b45309;--g1:251,191,36;--g2:245,158,11;--g3:180,83,9;--bg:#0f0c05;--bg-rgb:15,12,5;--surface:#1c170b;--surface-rgb:28,23,11;--card:rgba(255,255,255,.05);--line:rgba(255,255,255,.1);--txt:#fffbeb;--mut:#c9bb94;--soft:#fef3c7;--ink:255,255,255}
+html.lux-t-graphite :is(.lux,.lux-header,.lux-sitefoot){--p1:#a3a3a3;--p2:#737373;--p3:#404040;--g1:163,163,163;--g2:115,115,115;--g3:64,64,64;--bg:#0a0a0a;--bg-rgb:10,10,10;--surface:#161616;--surface-rgb:22,22,22;--card:rgba(255,255,255,.05);--line:rgba(255,255,255,.1);--txt:#f5f5f5;--mut:#a3a3a3;--soft:#e5e5e5;--ink:255,255,255}
+html.lux-t-clean :is(.lux,.lux-header,.lux-sitefoot){--p1:#1f3a5f;--p2:#1f3a5f;--p3:#1f3a5f;--g1:31,58,95;--g2:31,58,95;--g3:31,58,95;--bg:#f7f7f5;--bg-rgb:247,247,245;--surface:#ffffff;--surface-rgb:255,255,255;--card:#ffffff;--line:rgba(15,23,42,.12);--txt:#16202c;--mut:#55606e;--soft:#334155;--ink:15,23,42}
+html.lux-t-clean body{background-color:#f7f7f5}
+html.lux-t-paper :is(.lux,.lux-header,.lux-sitefoot){--p1:#c2410c;--p2:#b45309;--p3:#9a3412;--g1:194,65,12;--g2:180,83,9;--g3:154,52,18;--bg:#faf7f2;--bg-rgb:250,247,242;--surface:#ffffff;--surface-rgb:255,255,255;--card:#ffffff;--line:rgba(15,23,42,.12);--txt:#1c1917;--mut:#57534e;--soft:#44403c;--ink:15,23,42}
+html.lux-t-paper body{background-color:#faf7f2}
+html.lux-t-lilac :is(.lux,.lux-header,.lux-sitefoot){--p1:#7c3aed;--p2:#db2777;--p3:#6d28d9;--g1:124,58,237;--g2:219,39,119;--g3:109,40,217;--bg:#faf8ff;--bg-rgb:250,248,255;--surface:#ffffff;--surface-rgb:255,255,255;--card:#ffffff;--line:rgba(15,23,42,.12);--txt:#1e1530;--mut:#5b5470;--soft:#4c1d95;--ink:15,23,42}
+html.lux-t-lilac body{background-color:#faf8ff}
+
+/* ---------- light themes ---------- */
+html.lux-light .lux-sitefoot{--bg:#111827;--bg-rgb:17,24,39;--surface:#1f2937;--surface-rgb:31,41,55;--card:rgba(255,255,255,.05);--line:rgba(255,255,255,.1);--txt:#f3f4f6;--mut:#9ca3af;--soft:#e5e7eb;--ink:255,255,255}
+html.lux-light .lux-sitefoot{--p2:#e5e7eb}
+html.lux-light .lux-shine{background-image:linear-gradient(90deg,var(--p3),var(--p2),var(--p1),var(--p3))}
+html.lux-light .lux-skill:hover{color:var(--txt)}
+html.lux-light body .lux .lux-btn.ghost,html.lux-light body .lux .lux-btn.ghost:hover{color:var(--txt)}
+html.lux-light .lux-card-in,html.lux-light .lux-chip{background:var(--surface)}
+html.lux-light .lux-header,html.lux-light .lux-header.is-scrolled{background:rgba(var(--bg-rgb),.96)}
+html.lux-light .lux-sub,html.lux-light .lux-mega-in{background:var(--surface);box-shadow:0 12px 30px rgba(15,23,42,.10)}
+html.lux-light body .lux-header .lux-sub a:hover{background:rgba(var(--ink),.05)}
+html.lux-light .lux-cs-bar i:first-child,html.lux-light .lux-cs-bar i:nth-child(2){background:rgba(var(--ink),.2)}
+html.lux-light .lux-cs-bar span{background:var(--surface)}
+html.lux-light .lux-alert-ok{background:#ecfdf3;border-color:#a7e3bf;color:#14532d}
+html.lux-light .lux-alert-err{background:#fef2f2;border-color:#f5b5b5;color:#7f1d1d}
+html.lux-light .lux-cred-note{color:var(--soft)!important}
+html.lux-light .lux-tags span{color:var(--soft)}
+/* a cut-out (transparent) About photo gets a soft backdrop instead of an empty frame */
+html.lux-light .lux-photo{border:0;background:radial-gradient(ellipse 80% 60% at 50% 38%,rgba(255,255,255,.7) 0%,transparent 70%),linear-gradient(180deg,rgba(var(--g3),.12) 0%,rgba(var(--g3),.24) 100%)}
+html.lux-light body .lux .lux-photo img{object-position:center bottom!important}
+/* logo made for light backgrounds (Lux Portfolio → Appearance) */
+.lux-logo-light{display:none!important}
+html.lux-light body .lux-logo-light{display:block!important}
+html.lux-light body .lux-logo-dark{display:none!important}
+
+/* ---------- effects: subtle (no moving glow) ---------- */
+html.lux-fx-subtle .lux-spark,html.lux-fx-subtle .lux-cursor,html.lux-fx-subtle .lux-btn.primary::after{display:none!important}
+html.lux-fx-subtle .lux-blob{animation:none!important;opacity:.22!important}
+html.lux-fx-subtle :is(.lux-ring,.lux-shine,.lux-chip,.lux-logo-dot,.lux-tl-dot){animation:none!important}
+html.lux-fx-subtle .lux-ring.blur{opacity:.35}
+
+/* ---------- effects: none (calm, no glow, no motion) ---------- */
+html.lux-fx-none :is(.lux,.lux-header,.lux-sitefoot),
+html.lux-fx-none :is(.lux,.lux-header,.lux-sitefoot) *,
+html.lux-fx-none :is(.lux,.lux-header,.lux-sitefoot) *::before,
+html.lux-fx-none :is(.lux,.lux-header,.lux-sitefoot) *::after{animation:none!important;text-shadow:none!important;box-shadow:none!important;filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.lux-fx-none .lux-bg,html.lux-fx-none .lux-cursor,html.lux-fx-none .lux-ring,html.lux-fx-none .lux-spark,
+html.lux-fx-none .lux-btn.primary::after,html.lux-fx-none .lux-card-in::before,
+html.lux-fx-none .lux-header::after,html.lux-fx-none .lux-sitefoot::before{display:none!important}
+html.lux-fx-none .lux-r,html.lux-fx-none .lux-js .lux-r{opacity:1!important;transform:none!important;transition:none!important}
+html.lux-fx-none .lux-shine{background:none!important;color:var(--p2)!important;-webkit-text-fill-color:currentColor}
+html.lux-fx-none :is(.lux-btn,.lux-card,.lux-loc-card,.lux-svp-card,.lux-blog-card,.lux-mega-card,.lux-mega-svc,.lux-chip):hover,
+html.lux-fx-none .lux-404-links a:hover,html.lux-fx-none .lux-cs-gallery a:hover img{transform:none!important}
+html.lux-fx-none :is(.lux,.lux-header,.lux-sitefoot) :focus-visible{outline:2px solid var(--p3);outline-offset:2px}
+html.lux-fx-none .lux-card{background:var(--line)}
+html.lux-fx-none .lux-card.is-featured{background:var(--p3)}
+html.lux-fx-none :is(.lux-card:hover,.lux-loc-card:hover,.lux-svp-card:hover,.lux-blog-card:hover,.lux-faq-item[open],.lux-tl-card:hover,.lux-cp-card:hover){border-color:rgba(var(--ink),.35)}
+html.lux-fx-none .lux-contact,html.lux-fx-none .lux-cp-form,html.lux-fx-none .lux-cs-quote,html.lux-fx-none .lux-sitefoot{background-image:none!important}
+html.lux-fx-none .lux-sitefoot{background-color:var(--bg)}
+html.lux-fx-none .lux-eyebrow,html.lux-fx-none .lux-card-meta,html.lux-fx-none .lux-cs-facts dt{color:var(--mut)!important}
+html.lux-fx-none.lux-light .lux-header.is-scrolled{box-shadow:0 1px 0 var(--line)!important}
+html.lux-fx-none .lux-tag i,html.lux-fx-none .lux-cp-note i,html.lux-fx-none .lux-loc-remote i{background:#16a34a}
+
+/* ---------- corners ---------- */
+html.lux-c-soft :is(.lux-btn,.lux-card,.lux-stat,.lux-skill,.lux-tl-card,.lux-cred,.lux-faq-item,.lux-cs-block,.lux-cs-facts div,.lux-cp-card,.lux-cp-form,.lux-contact,.lux-blog-card,.lux-cs-quote,.lux-loc-card,.lux-svp-card,.lux-photo,.lux-chip,.lux-tag,.lux-tags span,.lux-tl-date,.lux-sub,.lux-mega-in,.lux-lang,.lux-lang a,.lux-badge,.lux-cs-shot,.lux-blog-pg),
+html.lux-c-soft body .lux .lux-form :is(input,select,textarea,button.lux-btn),html.lux-c-soft body :is(.lux-header,.lux-sitefoot) .lux-btn{border-radius:10px!important}
+html.lux-c-soft .lux-card-in{border-radius:9px}
+html.lux-c-square :is(.lux-btn,.lux-card,.lux-card-in,.lux-stat,.lux-skill,.lux-tl-card,.lux-cred,.lux-faq-item,.lux-cs-block,.lux-cs-facts div,.lux-cp-card,.lux-cp-form,.lux-contact,.lux-blog-card,.lux-cs-quote,.lux-loc-card,.lux-svp-card,.lux-photo,.lux-chip,.lux-tag,.lux-tags span,.lux-tl-date,.lux-sub,.lux-mega-in,.lux-lang,.lux-lang a,.lux-badge,.lux-ico,.lux-cs-shot,.lux-cs-gallery a,.lux-blog-pg,.lux-alert,.lux-mega-card,.lux-mega-svc,.lux-mega-ico,.lux-404-ico,.lux-loc-num),
+html.lux-c-square body .lux .lux-form :is(input,select,textarea,button.lux-btn),html.lux-c-square body :is(.lux-header,.lux-sitefoot) .lux-btn,html.lux-c-square body .lux-header .lux-burger{border-radius:4px!important}
+
+/* ---------- fonts ---------- */
+html.lux-f-inter body :is(.lux,.lux-header,.lux-sitefoot) :is(h1,h2,h3,h4,.lux-logo,.lux-header-logo,.lux-chip b,.lux-stat b,.lux-price,.lux-cs-quote p,.lux-404-code,.lux-sitefoot-logo){font-family:Inter,system-ui,sans-serif!important;letter-spacing:-.015em}
+html.lux-f-inter body .lux :is(h1,h2,h3){font-weight:650}
+html.lux-f-serif body :is(.lux,.lux-header,.lux-sitefoot) :is(h1,h2,h3,h4,.lux-chip b,.lux-stat b,.lux-price,.lux-cs-quote p,.lux-404-code){font-family:Georgia,"Iowan Old Style","Times New Roman",serif!important;letter-spacing:-.01em;font-weight:600}
+
+/* ---------- layout: editorial ---------- */
+html.lux-l-editorial .lux-sec{padding:72px 0;border-top:1px solid var(--line)}
+html.lux-l-editorial .lux-eyebrow{display:flex;align-items:center;gap:10px}
+html.lux-l-editorial .lux-eyebrow::before{content:"";width:24px;height:2px;background:var(--p3)}
+html.lux-l-editorial .lux-sec h2{font-size:clamp(28px,3vw,38px)}
+html.lux-l-editorial .lux-lead{margin-bottom:32px}
+html.lux-l-editorial .lux-hero{padding:64px 0 72px;gap:56px}
+html.lux-l-editorial .lux-hero h1{font-size:clamp(36px,5vw,56px)}
+html.lux-l-editorial .lux-tag{background:none;border:0;padding:0;margin-bottom:18px}
+html.lux-l-editorial .lux-avatar{aspect-ratio:auto;width:min(340px,80vw);display:grid;grid-template-columns:1fr 1fr;gap:10px}
+html.lux-l-editorial .lux-ring{display:none}
+html.lux-l-editorial body .lux .lux-avatar img{grid-column:1/-1;aspect-ratio:4/5;height:auto!important;border-radius:inherit!important;border:0!important}
+html.lux-l-editorial .lux-hero .lux-chip,html.lux-l-editorial .lux-chip{position:static!important;animation:none;white-space:normal;padding:12px 14px;border:1px solid var(--line);font-size:12px;color:var(--mut)}
+html.lux-l-editorial .lux-chip b{font-size:22px!important;color:var(--txt)}
+html.lux-l-editorial .lux-stat{background:none;border:0;border-left:2px solid var(--p3);text-align:left;padding:4px 0 4px 16px}
+html.lux-l-editorial .lux-skill{padding:6px 12px;font-size:13px}
+html.lux-l-editorial .lux-timeline{padding-left:0;gap:0}
+html.lux-l-editorial .lux-timeline::before,html.lux-l-editorial .lux-tl-dot{display:none}
+html.lux-l-editorial .lux-tl-card{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0!important;padding:26px 0;backdrop-filter:none}
+html.lux-l-editorial .lux-tl-item:first-child .lux-tl-card{padding-top:0}
+html.lux-l-editorial .lux-tl-date{background:none;border:0;padding:0;color:var(--mut);font-variant-numeric:tabular-nums}
+html.lux-l-editorial .lux-faq{gap:0;border-top:1px solid var(--line)}
+html.lux-l-editorial .lux-faq-item{background:none!important;border:0;border-bottom:1px solid var(--line);border-radius:0!important;box-shadow:none}
+html.lux-l-editorial .lux-faq-item summary{padding:18px 0}
+html.lux-l-editorial .lux-faq-a{padding:0 0 20px}
+html.lux-l-editorial .lux-contact{text-align:left;padding:48px 44px;border-top:3px solid var(--p3)}
+html.lux-l-editorial .lux-contact .lux-lead{margin:0 0 28px}
+html.lux-l-editorial .lux-contact .lux-cta-center{justify-content:flex-start}
+html.lux-l-editorial .lux-contact .lux-form{margin-left:0}
+@media (min-width:901px){
+  html.lux-l-editorial :is(#lux-experience,#lux-work,#lux-services)>.lux-wrap{display:grid;grid-template-columns:240px minmax(0,1fr);column-gap:56px;align-items:start}
+  html.lux-l-editorial :is(#lux-experience,#lux-work,#lux-services)>.lux-wrap>.lux-r:first-child{position:sticky;top:110px}
+  html.lux-l-editorial :is(#lux-experience,#lux-work,#lux-services)>.lux-wrap>.lux-r:first-child .lux-lead{font-size:15px}
+  html.lux-l-editorial :is(#lux-experience,#lux-work,#lux-services)>.lux-wrap>:not(:first-child){grid-column:2}
+  html.lux-l-editorial #lux-work .lux-cards{grid-template-columns:repeat(2,1fr)}
+  html.lux-l-editorial .lux-hero{grid-template-columns:1fr auto}
+}
+
+/* ---------- visitor design switch ---------- */
+.lux-ds-btn{position:fixed;left:18px;bottom:18px;z-index:9998;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px 0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(17,9,30,.92);color:#f4ecff;font:500 14px/1 Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.3);transition:transform .2s}
+.lux-ds-btn:hover{transform:translateY(-2px)}
+.lux-ds-btn svg{width:18px;height:18px;flex:none}
+html.lux-light .lux-ds-btn{background:#fff;color:#16202c;border-color:#d5d8dc;box-shadow:0 4px 14px rgba(15,23,42,.12)}
+.lux-ds-btn:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.lux-ds-hint{position:fixed;left:18px;bottom:76px;z-index:10000;width:min(300px,calc(100vw - 36px));padding:14px 16px;border-radius:16px;background:#fff;color:#16202c;border:1px solid #e3e3df;box-shadow:0 14px 40px rgba(0,0,0,.28);font:400 14px/1.5 Inter,system-ui,sans-serif;opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s}
+.lux-ds-hint.is-in{opacity:1;transform:none}
+.lux-ds-hint::after{content:"";position:absolute;bottom:-7px;left:28px;width:12px;height:12px;background:#fff;border-right:1px solid #e3e3df;border-bottom:1px solid #e3e3df;transform:rotate(45deg)}
+.lux-ds-hint p{margin:0 22px 10px 0;color:#16202c}
+.lux-ds-hint-row{display:flex;gap:8px;flex-wrap:wrap}
+.lux-ds-hint button{font:500 13px/1 Inter,system-ui,sans-serif;cursor:pointer;border-radius:8px!important;padding:9px 12px!important}
+.lux-ds-hint .lux-ds-yes{background:#16202c!important;color:#fff!important;border:1px solid #16202c!important}
+.lux-ds-hint .lux-ds-no{background:#fff!important;color:#55606e!important;border:1px solid #d5d8dc!important}
+.lux-ds-hint .lux-ds-x{position:absolute;top:8px;right:8px;width:26px;height:26px;padding:0!important;border:0!important;background:none!important;color:#8a93a0!important;font-size:18px;line-height:1}
+@media (max-width:600px){.lux-ds-btn{left:12px;bottom:12px;height:40px;font-size:13px;padding:0 14px 0 12px}.lux-ds-hint{left:12px;bottom:64px;width:calc(100vw - 24px)}.lux-ds-hint::after{left:24px}}
+@media (prefers-reduced-motion:reduce){.lux-ds-btn,.lux-ds-hint{transition:none}}
