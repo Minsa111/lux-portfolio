@@ -4,7 +4,7 @@ Tags: portfolio, personal website, freelancer, case study, elementor
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 2.2.1
+Stable tag: 2.3.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -76,6 +76,15 @@ Give any Elementor container the CSS class "lux" and use the lux- classes inside
 * GitHub (api.github.com): the WordPress admin checks the plugin's GitHub repository for new releases, at most every 6 hours. Only the request itself is sent, no site data. GitHub's privacy statement: https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement
 
 == Changelog ==
+
+= 2.3.1 =
+* Tech stack marquee shows brand logos (Simple Icons, CC0) instead of names, with the name kept as the icon's accessible label and tooltip. Names without a bundled logo still show as text.
+
+= 2.3.0 =
+* New: tech stack marquee in the centered hero. Add your tools under Appearance → Centered hero tech stack (comma separated) and they scroll slowly under your name. Pauses on hover; shown as a still, wrapped list for visitors who prefer reduced motion.
+
+= 2.2.2 =
+* Centered hero: the big name now scales to the content width and no longer overlaps the buttons and stats; smaller hero buttons.
 
 = 2.2.1 =
 * Centered hero reworked into a "big me" layout: a large cut-out photo with a soft glow, the Job title split left and right of it, the intro bottom-left, the stats bottom-right and the Full name in huge capitals along the bottom.

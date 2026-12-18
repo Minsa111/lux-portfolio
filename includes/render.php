@@ -221,6 +221,22 @@ function luxport_html_hero_centered() {
 	if ( $chips ) {
 		$html .= '<ul class="lux-hero-stats lux-r">' . $chips . '</ul>';
 	}
+	// Tech stack marquee: the list twice, the copy hidden from screen readers, so the loop is seamless.
+	$stack = isset( $a['hero_stack'] ) ? luxport_split_list( str_replace( array( "\r", "\n" ), ',', $a['hero_stack'] ) ) : array();
+	if ( $stack ) {
+		require_once __DIR__ . '/stack-icons.php';
+		$items = '';
+		foreach ( $stack as $t ) {
+			// Known tools show their logo (name kept as title and label); unknown ones fall back to text.
+			$icon = luxport_stack_icon( $t );
+			if ( $icon ) {
+				$items .= '<li title="' . esc_attr( $t ) . '"><svg viewBox="0 0 24 24" role="img" aria-label="' . esc_attr( $t ) . '"><title>' . esc_html( $t ) . '</title><path d="' . esc_attr( $icon[2] ) . '"/></svg></li>';
+			} else {
+				$items .= '<li class="lux-hc-txt">' . esc_html( $t ) . '</li>';
+			}
+		}
+		$html .= '<div class="lux-hc-stack" role="region" aria-label="' . esc_attr( luxport_t( 'Tech stack' ) ) . '"><div class="lux-hc-track" style="--n:' . count( $stack ) . '"><ul>' . $items . '</ul><ul aria-hidden="true">' . $items . '</ul></div></div>';
+	}
 	$html .= '</div>';
 	return $html;
 }
