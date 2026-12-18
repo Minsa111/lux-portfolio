@@ -4,7 +4,7 @@ Tags: portfolio, personal website, freelancer, case study, elementor
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 2.2.0
+Stable tag: 2.2.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -76,6 +76,10 @@ Give any Elementor container the CSS class "lux" and use the lux- classes inside
 * GitHub (api.github.com): the WordPress admin checks the plugin's GitHub repository for new releases, at most every 6 hours. Only the request itself is sent, no site data. GitHub's privacy statement: https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement
 
 == Changelog ==
+
+= 2.2.1 =
+* Centered hero reworked into a "big me" layout: a large cut-out photo with a soft glow, the Job title split left and right of it, the intro bottom-left, the stats bottom-right and the Full name in huge capitals along the bottom.
+* New: Appearance → Centered hero photo, for a cut-out portrait (transparent background). Empty uses the profile photo.
 
 = 2.2.0 =
 * New: Appearance → Homepage hero. Pick Split (text left, photo right, as before) or Centered: a big round photo in the middle with your Full name under it as the main heading, your Job title under the name, then the intro, buttons and the two stats as a quiet row.
