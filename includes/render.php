@@ -167,7 +167,62 @@ function luxport_html_nav() {
 	return $html;
 }
 
+/** Centered hero: big photo in the middle, the person's name under it as the H1, then the job, intro and buttons. */
+function luxport_html_hero_centered() {
+	$o     = luxport_get_settings();
+	$name  = trim( (string) $o['person_name'] );
+	$name  = '' !== $name ? $name : trim( $o['brand_name'] . $o['brand_accent'] );
+	$nick  = luxport_first_alt();
+	$job   = trim( (string) $o['person_job'] );
+	$alt   = $name . ( $nick ? ' (' . $nick . ')' : '' ) . ( $job ? ' — ' . $job : '' );
+	$html  = '<div class="lux-hero lux-hero-c" id="lux-top">';
+	$html .= '<div class="lux-avatar lux-r"><div class="lux-ring blur"></div><div class="lux-ring"></div>';
+	// The hero photo is the first thing people see: load it right away (better PageSpeed / LCP).
+	$html .= luxport_image_tag( $o['profile_photo'], 'large', luxport_placeholder( 'avatar' ), $alt, '', true );
+	$html .= '</div>';
+	$html .= '<div class="lux-hero-c-text lux-r">';
+	// One H1 that says who and what: the name big, the job under it.
+	$html .= '<h1><span class="lux-hero-name">' . esc_html( $name ) . '</span>';
+	if ( $job ) {
+		$html .= '<span class="lux-hero-job lux-shine">' . esc_html( $job ) . '</span>';
+	}
+	$html .= '</h1>';
+	if ( $o['hero_available'] && $o['hero_tag'] ) {
+		$html .= '<div class="lux-tag"><i></i> ' . esc_html( $o['hero_tag'] ) . '</div>';
+	}
+	if ( $o['hero_intro'] ) {
+		$html .= '<p>' . esc_html( $o['hero_intro'] ) . '</p>';
+	}
+	$html .= '<div class="lux-cta">';
+	$first = $o['show_work'] ? '#lux-work' : '#lux-services';
+	if ( $o['hero_btn1'] ) {
+		$html .= '<a href="' . esc_attr( $first ) . '" class="lux-btn primary">' . esc_html( $o['hero_btn1'] ) . ' ' . luxport_svg( 'arrow-right' ) . '</a>';
+	}
+	if ( $o['hero_btn2'] ) {
+		$html .= '<a href="' . esc_url( trim( (string) $o['contact_url'] ) ? luxport_contact_link() : '#lux-contact' ) . '" class="lux-btn ghost">' . esc_html( $o['hero_btn2'] ) . '</a>';
+	}
+	if ( ! empty( $o['cv_in_hero'] ) ) {
+		$html .= luxport_cv_button( 'ghost' );
+	}
+	$html .= '</div>';
+	// The two stat chips become a quiet row under the buttons.
+	$chips = '';
+	foreach ( array( 'chip1', 'chip2' ) as $c ) {
+		if ( $o[ $c . '_value' ] || $o[ $c . '_label' ] ) {
+			$chips .= '<li><b>' . esc_html( $o[ $c . '_value' ] ) . '</b> ' . esc_html( $o[ $c . '_label' ] ) . '</li>';
+		}
+	}
+	if ( $chips ) {
+		$html .= '<ul class="lux-hero-stats">' . $chips . '</ul>';
+	}
+	$html .= '</div></div>';
+	return $html;
+}
+
 function luxport_html_hero() {
+	if ( function_exists( 'luxport_appearance_hero' ) && 'centered' === luxport_appearance_hero() ) {
+		return luxport_html_hero_centered();
+	}
 	$o     = luxport_get_settings();
 	$name  = trim( $o['brand_name'] );
 	$html  = '<div class="lux-hero" id="lux-top">';

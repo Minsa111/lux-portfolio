@@ -68,6 +68,20 @@ function luxport_appearance_choices() {
 	);
 }
 
+/** Homepage hero styles. Not part of the visitor switch: the hero markup differs per style. */
+function luxport_appearance_hero_styles() {
+	return array(
+		'split'    => __( 'Split: text on the left, photo on the right', 'lux-portfolio' ),
+		'centered' => __( 'Centered: big photo in the middle, your name under it', 'lux-portfolio' ),
+	);
+}
+
+/** The chosen hero style: split or centered. */
+function luxport_appearance_hero() {
+	$a = luxport_appearance();
+	return isset( luxport_appearance_hero_styles()[ $a['hero'] ] ) ? $a['hero'] : 'split';
+}
+
 function luxport_appearance_defaults() {
 	return array(
 		'theme'       => 'glow',
@@ -75,6 +89,7 @@ function luxport_appearance_defaults() {
 		'layout'      => 'classic',
 		'corners'     => 'round',
 		'font'        => 'grotesk',
+		'hero'        => 'split',
 		'logo_light'  => 0,
 		'switch'      => 0,
 		'switch_hint' => 1,
@@ -224,6 +239,7 @@ function luxport_appearance_sanitize( $in ) {
 			}
 		}
 	}
+	$out['hero']        = ( isset( $in['hero'] ) && isset( luxport_appearance_hero_styles()[ $in['hero'] ] ) ) ? $in['hero'] : 'split';
 	$out['logo_light']  = isset( $in['logo_light'] ) ? absint( $in['logo_light'] ) : 0;
 	$out['switch']      = empty( $in['switch'] ) ? 0 : 1;
 	$out['switch_hint'] = empty( $in['switch_hint'] ) ? 0 : 1;
@@ -267,6 +283,11 @@ function luxport_appearance_page() {
 					foreach ( array_keys( $choices ) as $key ) {
 						$select( $key );
 					}
+					echo '<tr><th scope="row"><label for="lux_ap_hero">' . esc_html__( 'Homepage hero', 'lux-portfolio' ) . '</label></th><td><select id="lux_ap_hero" name="luxport_appearance[hero]">';
+					foreach ( luxport_appearance_hero_styles() as $v => $label ) {
+						echo '<option value="' . esc_attr( $v ) . '" ' . selected( $a['hero'], $v, false ) . '>' . esc_html( $label ) . '</option>';
+					}
+					echo '</select><p class="description">' . esc_html__( 'Centered shows the Full name as the main heading and the Job title under it. Used by both looks of the visitor switch.', 'lux-portfolio' ) . '</p></td></tr>';
 					luxport_render_field( 'logo_light', array( __( 'Header logo for light themes (dark text on transparent background; empty = use the normal logo)', 'lux-portfolio' ), 'image' ), $a['logo_light'], 'luxport_appearance' );
 					?>
 				</table>
