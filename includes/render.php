@@ -167,26 +167,33 @@ function luxport_html_nav() {
 	return $html;
 }
 
-/** Centered hero: big photo in the middle, the person's name under it as the H1, then the job, intro and buttons. */
+/** Centered "big me" hero: a large cut-out photo in the middle with a soft glow, the job title split left and right of it, a small intro bottom-left, the stats bottom-right and the name in huge capitals across the bottom. */
 function luxport_html_hero_centered() {
 	$o     = luxport_get_settings();
+	$a     = function_exists( 'luxport_appearance' ) ? luxport_appearance() : array();
 	$name  = trim( (string) $o['person_name'] );
 	$name  = '' !== $name ? $name : trim( $o['brand_name'] . $o['brand_accent'] );
 	$nick  = luxport_first_alt();
 	$job   = trim( (string) $o['person_job'] );
 	$alt   = $name . ( $nick ? ' (' . $nick . ')' : '' ) . ( $job ? ' — ' . $job : '' );
+	// A cut-out (transparent PNG/WebP) photo looks best here; fall back to the profile photo.
+	$photo = ! empty( $a['hero_photo'] ) ? (int) $a['hero_photo'] : (int) $o['profile_photo'];
+	$words = $job ? preg_split( '/\s+/', $job, 2 ) : array();
 	$html  = '<div class="lux-hero lux-hero-c" id="lux-top">';
-	$html .= '<div class="lux-avatar lux-r"><div class="lux-ring blur"></div><div class="lux-ring"></div>';
+	$html .= '<div class="lux-hc-photo lux-r"><div class="lux-hc-glow" aria-hidden="true"></div>';
 	// The hero photo is the first thing people see: load it right away (better PageSpeed / LCP).
-	$html .= luxport_image_tag( $o['profile_photo'], 'large', luxport_placeholder( 'avatar' ), $alt, '', true );
+	$html .= luxport_image_tag( $photo, 'full', luxport_placeholder( 'portrait' ), $alt, '', true );
 	$html .= '</div>';
-	$html .= '<div class="lux-hero-c-text lux-r">';
-	// One H1 that says who and what: the name big, the job under it.
-	$html .= '<h1><span class="lux-hero-name">' . esc_html( $name ) . '</span>';
-	if ( $job ) {
-		$html .= '<span class="lux-hero-job lux-shine">' . esc_html( $job ) . '</span>';
+	// One H1 that says who and what. Its parts are placed around the photo by CSS.
+	$html .= '<h1 class="lux-hc-h1"><span class="lux-hc-name">' . esc_html( $name ) . '</span>';
+	if ( $words ) {
+		$html .= ' <span class="lux-hc-role lux-hc-role-l">' . esc_html( $words[0] ) . '</span>';
+		if ( isset( $words[1] ) ) {
+			$html .= ' <span class="lux-hc-role lux-hc-role-r">' . esc_html( $words[1] ) . '</span>';
+		}
 	}
 	$html .= '</h1>';
+	$html .= '<div class="lux-hc-intro lux-r">';
 	if ( $o['hero_available'] && $o['hero_tag'] ) {
 		$html .= '<div class="lux-tag"><i></i> ' . esc_html( $o['hero_tag'] ) . '</div>';
 	}
@@ -204,8 +211,7 @@ function luxport_html_hero_centered() {
 	if ( ! empty( $o['cv_in_hero'] ) ) {
 		$html .= luxport_cv_button( 'ghost' );
 	}
-	$html .= '</div>';
-	// The two stat chips become a quiet row under the buttons.
+	$html .= '</div></div>';
 	$chips = '';
 	foreach ( array( 'chip1', 'chip2' ) as $c ) {
 		if ( $o[ $c . '_value' ] || $o[ $c . '_label' ] ) {
@@ -213,9 +219,9 @@ function luxport_html_hero_centered() {
 		}
 	}
 	if ( $chips ) {
-		$html .= '<ul class="lux-hero-stats">' . $chips . '</ul>';
+		$html .= '<ul class="lux-hero-stats lux-r">' . $chips . '</ul>';
 	}
-	$html .= '</div></div>';
+	$html .= '</div>';
 	return $html;
 }
 

@@ -72,7 +72,7 @@ function luxport_appearance_choices() {
 function luxport_appearance_hero_styles() {
 	return array(
 		'split'    => __( 'Split: text on the left, photo on the right', 'lux-portfolio' ),
-		'centered' => __( 'Centered: big photo in the middle, your name under it', 'lux-portfolio' ),
+		'centered' => __( 'Centered: big photo in the middle, your name big along the bottom', 'lux-portfolio' ),
 	);
 }
 
@@ -90,6 +90,7 @@ function luxport_appearance_defaults() {
 		'corners'     => 'round',
 		'font'        => 'grotesk',
 		'hero'        => 'split',
+		'hero_photo'  => 0,
 		'logo_light'  => 0,
 		'switch'      => 0,
 		'switch_hint' => 1,
@@ -240,6 +241,7 @@ function luxport_appearance_sanitize( $in ) {
 		}
 	}
 	$out['hero']        = ( isset( $in['hero'] ) && isset( luxport_appearance_hero_styles()[ $in['hero'] ] ) ) ? $in['hero'] : 'split';
+	$out['hero_photo']  = isset( $in['hero_photo'] ) ? absint( $in['hero_photo'] ) : 0;
 	$out['logo_light']  = isset( $in['logo_light'] ) ? absint( $in['logo_light'] ) : 0;
 	$out['switch']      = empty( $in['switch'] ) ? 0 : 1;
 	$out['switch_hint'] = empty( $in['switch_hint'] ) ? 0 : 1;
@@ -287,7 +289,8 @@ function luxport_appearance_page() {
 					foreach ( luxport_appearance_hero_styles() as $v => $label ) {
 						echo '<option value="' . esc_attr( $v ) . '" ' . selected( $a['hero'], $v, false ) . '>' . esc_html( $label ) . '</option>';
 					}
-					echo '</select><p class="description">' . esc_html__( 'Centered shows the Full name as the main heading and the Job title under it. Used by both looks of the visitor switch.', 'lux-portfolio' ) . '</p></td></tr>';
+					echo '</select><p class="description">' . esc_html__( 'Centered: a big photo in the middle, the Job title split left and right of it and your Full name in huge capitals along the bottom. Used by both looks of the visitor switch.', 'lux-portfolio' ) . '</p></td></tr>';
+					luxport_render_field( 'hero_photo', array( __( 'Centered hero photo (a cut-out portrait with a transparent background works best; empty = use the profile photo)', 'lux-portfolio' ), 'image' ), $a['hero_photo'], 'luxport_appearance' );
 					luxport_render_field( 'logo_light', array( __( 'Header logo for light themes (dark text on transparent background; empty = use the normal logo)', 'lux-portfolio' ), 'image' ), $a['logo_light'], 'luxport_appearance' );
 					?>
 				</table>
