@@ -4,7 +4,7 @@ Tags: portfolio, personal website, freelancer, case study, elementor
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 2.1.0
+Stable tag: 2.2.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -76,6 +76,10 @@ Give any Elementor container the CSS class "lux" and use the lux- classes inside
 * GitHub (api.github.com): the WordPress admin checks the plugin's GitHub repository for new releases, at most every 6 hours. Only the request itself is sent, no site data. GitHub's privacy statement: https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement
 
 == Changelog ==
+
+= 2.2.0 =
+* New: Appearance → Homepage hero. Pick Split (text left, photo right, as before) or Centered: a big round photo in the middle with your Full name under it as the main heading, your Job title under the name, then the intro, buttons and the two stats as a quiet row.
+* SEO: the centered hero has one H1 with your name and job title, and the photo's alt text names you, your nickname and your job. The photo still loads first for a fast LCP.
 
 = 2.1.0 =
 * New: Lux Portfolio → Appearance. Pick a color theme (Purple glow, Ocean blue, Emerald, Sunset orange, Gold, Graphite, plus light themes Clean navy, Warm paper and Lilac), effects (full, subtle or none), layout (classic or editorial), corners (round, soft or square) and heading font (Space Grotesk, Inter or serif).
