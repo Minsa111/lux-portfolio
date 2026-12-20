@@ -281,6 +281,51 @@ function luxport_html_hero() {
 	return $html;
 }
 
+/**
+ * About section skills as a logo marquee: 1-3 rows scrolling in alternating directions.
+ * Each line of the Skills field is one row; without line breaks the list is split into
+ * up to three even rows. Tools with a bundled logo show logo + name, the rest a text chip.
+ */
+function luxport_html_skills_marquee( $text ) {
+	require_once __DIR__ . '/stack-icons.php';
+	$rows = array();
+	foreach ( preg_split( '/\r\n|\r|\n/', (string) $text ) as $line ) {
+		$items = luxport_split_list( $line );
+		if ( $items ) {
+			$rows[] = $items;
+		}
+	}
+	if ( 1 === count( $rows ) ) {
+		$all  = $rows[0];
+		$n    = count( $all );
+		$want = $n >= 15 ? 3 : ( $n >= 8 ? 2 : 1 );
+		$rows = array_chunk( $all, (int) ceil( $n / $want ) );
+	}
+	$rows = array_slice( $rows, 0, 4 );
+	$html = '<div class="lux-skills-mq" role="region" aria-label="' . esc_attr( luxport_t( 'Tech stack' ) ) . '">';
+	foreach ( $rows as $i => $items ) {
+		$lis = '';
+		foreach ( $items as $t ) {
+			$icon = luxport_stack_icon( $t );
+			if ( $icon ) {
+				// Brand color on hover, except near-black brands that would vanish on dark themes.
+				$hex = $icon[1];
+				$lum = ( 0.299 * hexdec( substr( $hex, 0, 2 ) ) + 0.587 * hexdec( substr( $hex, 2, 2 ) ) + 0.114 * hexdec( substr( $hex, 4, 2 ) ) ) / 255;
+				$sty = $lum > 0.2 ? ' style="--c:#' . esc_attr( $hex ) . '"' : '';
+				$lis .= '<li class="lux-mq-i"' . $sty . '><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="' . esc_attr( $icon[2] ) . '"/></svg><span>' . esc_html( $t ) . '</span></li>';
+			} else {
+				$lis .= '<li class="lux-mq-i lux-mq-txt"><span>' . esc_html( $t ) . '</span></li>';
+			}
+		}
+		// Short rows are repeated (copies hidden from screen readers) so the strip never shows a gap.
+		$rep   = max( 1, (int) ceil( 8 / count( $items ) ) );
+		$fill  = str_repeat( str_replace( '<li class=', '<li aria-hidden="true" class=', $lis ), $rep - 1 );
+		$dir   = $i % 2 ? ' lux-mq-rev' : '';
+		$html .= '<div class="lux-mq-row' . $dir . '"><div class="lux-mq-track" style="--n:' . ( count( $items ) * $rep ) . '"><ul>' . $lis . $fill . '</ul><ul aria-hidden="true">' . str_repeat( $lis, $rep ) . '</ul></div></div>';
+	}
+	return $html . '</div>';
+}
+
 function luxport_html_about( $story = false ) {
 	$o     = luxport_get_settings();
 	// On the About page: its own heading + longer story (falls back to the homepage text).
@@ -304,13 +349,17 @@ function luxport_html_about( $story = false ) {
 	if ( ! empty( $o['cv_in_about'] ) && ( $cv = luxport_cv_button( 'primary' ) ) ) {
 		$html .= '<p class="lux-about-cv">' . $cv . '</p>';
 	}
-	$skills = luxport_split_list( $o['skills'] );
+	$skills = luxport_split_list( str_replace( array( "\r", "\n" ), ',', $o['skills'] ) );
 	if ( $skills ) {
-		$html .= '<div class="lux-skills">';
-		foreach ( $skills as $s ) {
-			$html .= '<span class="lux-skill">' . esc_html( $s ) . '</span>';
+		if ( function_exists( 'luxport_appearance_skills' ) && 'marquee' === luxport_appearance_skills() ) {
+			$html .= luxport_html_skills_marquee( $o['skills'] );
+		} else {
+			$html .= '<div class="lux-skills">';
+			foreach ( $skills as $s ) {
+				$html .= '<span class="lux-skill">' . esc_html( $s ) . '</span>';
+			}
+			$html .= '</div>';
 		}
-		$html .= '</div>';
 	}
 	$html .= '<div class="lux-stats">';
 	foreach ( array( 1, 2, 3 ) as $i ) {
@@ -921,7 +970,7 @@ function luxport_schema_jsonld( $include_faq = true ) {
 			)
 		);
 	}
-	$skills = luxport_split_list( $o['skills'] );
+	$skills = luxport_split_list( str_replace( array( "\r", "\n" ), ',', $o['skills'] ) );
 	if ( $skills ) {
 		$person['knowsAbout'] = $skills;
 	}

@@ -177,3 +177,22 @@ html.lux-light .lux-hc-name{text-shadow:none}
   .lux-hc-stack{order:6;grid-row:auto;margin-top:18px}
   .lux-hero-c .lux-hero-stats{order:5;justify-self:center;flex-direction:row;gap:26px;text-align:center}
 }
+/* About skills: logo marquee (Appearance → About skills = Logo marquee) */
+.lux-about>.lux-r{min-width:0}
+.lux-skills-mq{display:grid;gap:12px;margin:4px 0 8px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.lux-mq-row{overflow:hidden}
+.lux-mq-track{display:flex;width:max-content;animation:luxStack calc(var(--n,10) * 3.4s) linear infinite}
+.lux-mq-rev .lux-mq-track{animation-direction:reverse}
+.lux-mq-row:hover .lux-mq-track{animation-play-state:paused}
+.lux-mq-track ul{display:flex;align-items:center;gap:10px;list-style:none;margin:0;padding:0 10px 0 0}
+.lux-mq-i{display:inline-flex;align-items:center;gap:9px;margin:0;padding:9px 16px 9px 13px;border:1px solid var(--line);border-radius:999px;background:var(--card);white-space:nowrap;font-size:14px;font-weight:500;line-height:1;color:var(--mut);transition:color .2s,border-color .2s}
+.lux-mq-i svg{display:block;flex:none;width:20px;height:20px;fill:currentColor;transition:fill .2s}
+.lux-mq-i:hover{color:var(--txt);border-color:color-mix(in srgb,var(--c,var(--p1)) 55%,var(--line))}
+.lux-mq-i:hover svg{fill:var(--c,currentColor)}
+.lux-mq-txt{padding-left:16px}
+.lux-mq-txt::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,var(--p1),var(--p2,var(--p1)))}
+html.lux-c-soft .lux-mq-i{border-radius:12px}
+html.lux-c-square .lux-mq-i{border-radius:0}
+@media (prefers-reduced-motion:reduce){.lux-mq-track{animation:none;width:auto}.lux-mq-track ul[aria-hidden]{display:none}.lux-mq-track ul{flex-wrap:wrap;row-gap:10px}.lux-skills-mq{-webkit-mask-image:none;mask-image:none}}
+html.lux-fx-none .lux-mq-track{animation:none;width:auto}html.lux-fx-none .lux-mq-track ul[aria-hidden]{display:none}html.lux-fx-none .lux-mq-track ul{flex-wrap:wrap;row-gap:10px}html.lux-fx-none .lux-skills-mq{-webkit-mask-image:none;mask-image:none}
+@media (max-width:900px){.lux-mq-i{font-size:13px;padding:8px 13px 8px 11px}.lux-mq-i svg{width:18px;height:18px}}

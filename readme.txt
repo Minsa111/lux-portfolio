@@ -4,7 +4,7 @@ Tags: portfolio, personal website, freelancer, case study, elementor
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 2.3.1
+Stable tag: 2.4.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -76,6 +76,10 @@ Give any Elementor container the CSS class "lux" and use the lux- classes inside
 * GitHub (api.github.com): the WordPress admin checks the plugin's GitHub repository for new releases, at most every 6 hours. Only the request itself is sent, no site data. GitHub's privacy statement: https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement
 
 == Changelog ==
+
+= 2.4.0 =
+* New: About section skills as a logo marquee. Appearance → About skills → Logo marquee shows 1-3 rows of logo + name chips scrolling in alternating directions (pauses on hover, still wrapped list for reduced motion and the no-effects look). Each line of Settings → Skills is one row; a single line is split into even rows. Tools without a bundled logo show as a text chip.
+* Added MySQL, Yoast SEO and Hostinger logos.
 
 = 2.3.1 =
 * Tech stack marquee shows brand logos (Simple Icons, CC0) instead of names, with the name kept as the icon's accessible label and tooltip. Names without a bundled logo still show as text.
