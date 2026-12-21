@@ -1464,7 +1464,7 @@ function luxport_html_site_footer() {
 	$f .= '</div>';
 
 	// Bottom bar.
-	$f .= '</div><div class="lux-sitefoot-bar"><span>' . esc_html( str_replace( '{year}', gmdate( 'Y' ), $o['footer_text'] ) ) . '</span>';
+	$f .= '</div><div class="lux-sitefoot-bar"><span>' . esc_html( str_replace( '{year}', gmdate( 'Y' ), $o['footer_text'] ) ) . luxport_credit_html() . '</span>';
 	$f .= '<a href="#top" class="lux-totop" data-lux-totop>' . esc_html( luxport_t( 'Back to top' ) ) . ' ' . luxport_svg( 'arrow-up' ) . '</a></div>';
 	$f .= '</footer>';
 	return $f;
@@ -1733,7 +1733,7 @@ function luxport_social_link_html( $label, $link, $rel = 'noopener me' ) {
 function luxport_html_footer() {
 	$o      = luxport_get_settings();
 	$text   = str_replace( '{year}', gmdate( 'Y' ), $o['footer_text'] );
-	$html = '<footer class="lux-foot"><span>' . esc_html( $text ) . '</span><div>';
+	$html = '<footer class="lux-foot"><span>' . esc_html( $text ) . luxport_credit_html() . '</span><div>';
 	foreach ( luxport_social_links( $o ) as $label => $link ) {
 		$html .= luxport_social_link_html( $label, $link, 'noopener' );
 	}

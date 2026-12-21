@@ -90,6 +90,24 @@ function luxport_appearance_skills() {
 	return ( isset( $a['skills'] ) && isset( luxport_appearance_skills_styles()[ $a['skills'] ] ) ) ? $a['skills'] : 'pills';
 }
 
+/**
+ * Designer credit for the footer bar: an opt-in brand link to minsa.id.
+ * Hidden on minsa.id itself so the site never links to its own home from every page.
+ */
+function luxport_credit_html() {
+	$a = luxport_appearance();
+	if ( empty( $a['credit'] ) ) {
+		return '';
+	}
+	$host = strtolower( (string) wp_parse_url( home_url(), PHP_URL_HOST ) );
+	if ( 'minsa.id' === $host || '.minsa.id' === substr( $host, -9 ) ) {
+		return '';
+	}
+	$text = trim( (string) $a['credit_text'] );
+	$text = '' !== $text ? $text : 'Website by Minsa';
+	return '<span class="lux-credit"><a href="' . esc_url( 'https://minsa.id/' ) . '">' . esc_html( $text ) . '</a></span>';
+}
+
 /** The chosen hero style: split or centered. */
 function luxport_appearance_hero() {
 	$a = luxport_appearance();
@@ -110,6 +128,8 @@ function luxport_appearance_defaults() {
 		'logo_light'  => 0,
 		'switch'      => 0,
 		'switch_hint' => 1,
+		'credit'      => 0,
+		'credit_text' => 'Website by Minsa',
 		'alt_theme'   => 'clean',
 		'alt_effects' => 'none',
 		'alt_layout'  => 'editorial',
@@ -263,6 +283,11 @@ function luxport_appearance_sanitize( $in ) {
 	$out['logo_light']  = isset( $in['logo_light'] ) ? absint( $in['logo_light'] ) : 0;
 	$out['switch']      = empty( $in['switch'] ) ? 0 : 1;
 	$out['switch_hint'] = empty( $in['switch_hint'] ) ? 0 : 1;
+	$out['credit']      = empty( $in['credit'] ) ? 0 : 1;
+	$out['credit_text'] = isset( $in['credit_text'] ) ? sanitize_text_field( $in['credit_text'] ) : '';
+	if ( '' === trim( $out['credit_text'] ) ) {
+		$out['credit_text'] = 'Website by Minsa';
+	}
 	return $out;
 }
 
@@ -316,6 +341,8 @@ function luxport_appearance_page() {
 					}
 					echo '</select><p class="description">' . esc_html__( 'Logo marquee: put each row on its own line in Settings → Skills (comma separated within a line), or use one line and it is split into even rows. Known tools show their logo; others show as a text chip.', 'lux-portfolio' ) . '</p></td></tr>';
 					luxport_render_field( 'logo_light', array( __( 'Header logo for light themes (dark text on transparent background; empty = use the normal logo)', 'lux-portfolio' ), 'image' ), $a['logo_light'], 'luxport_appearance' );
+					luxport_render_field( 'credit', array( __( 'Show a small designer credit linking to minsa.id in the footer bar (off by default; never shown on minsa.id itself)', 'lux-portfolio' ), 'checkbox' ), $a['credit'], 'luxport_appearance' );
+					luxport_render_field( 'credit_text', array( __( 'Credit text (keep it a brand name, e.g. "Website by Minsa", not keywords)', 'lux-portfolio' ), 'text' ), $a['credit_text'], 'luxport_appearance' );
 					?>
 				</table>
 			</div>
