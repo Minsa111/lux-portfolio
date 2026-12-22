@@ -1076,6 +1076,16 @@ function luxport_items_have_link( $items, $url, $label = '' ) {
 
 /* ---------- site header: [luxport_header] (put it in the Ultimate Addons header template) ---------- */
 
+/** Icon picked for a menu item with a CSS class like lux-ico-home (Appearance → Menus → CSS Classes). */
+function luxport_menu_icon( $classes ) {
+	foreach ( (array) $classes as $c ) {
+		if ( 0 === strpos( (string) $c, 'lux-ico-' ) ) {
+			return substr( $c, 8 );
+		}
+	}
+	return 'spark';
+}
+
 function luxport_header_items() {
 	$o    = luxport_get_settings();
 	$home = home_url( '/' );
@@ -1091,7 +1101,11 @@ function luxport_header_items() {
 			foreach ( isset( $tree[0] ) ? $tree[0] : array() as $it ) {
 				$children = array();
 				foreach ( isset( $tree[ (int) $it->ID ] ) ? $tree[ (int) $it->ID ] : array() as $c ) {
-					$children[] = array( 'label' => $c->title, 'url' => $c->url, 'target' => $c->target );
+					$subs = array();
+					foreach ( isset( $tree[ (int) $c->ID ] ) ? $tree[ (int) $c->ID ] : array() as $g ) {
+						$subs[] = array( 'label' => $g->title, 'url' => $g->url, 'target' => $g->target, 'icon' => luxport_menu_icon( $g->classes ) );
+					}
+					$children[] = array( 'label' => $c->title, 'url' => $c->url, 'target' => $c->target, 'children' => $subs );
 				}
 				$mega  = in_array( 'lux-mega', (array) $it->classes, true ) || luxport_is_portfolio_url( $it->url );
 				$svc   = ! $mega && ( in_array( 'lux-mega-services', (array) $it->classes, true ) || luxport_is_services_url( $it->url ) );
@@ -1175,9 +1189,18 @@ function luxport_mega_service_for( $url, $label ) {
  * Mega menu under the Services item, in the same style as the portfolio one:
  * a card per service with its icon and a short description.
  * Uses the item's sub-items from the WordPress menu when it has them, otherwise every service.
+ * A sub-item that has its own sub-items (e.g. "Website per industry") becomes a second
+ * column of compact links instead of a card.
  */
 function luxport_html_service_mega( $item ) {
-	$cards = array();
+	$cards  = array();
+	$groups = array();
+	foreach ( ! empty( $item['children'] ) ? $item['children'] : array() as $i => $c ) {
+		if ( ! empty( $c['children'] ) ) {
+			$groups[] = $c;
+			unset( $item['children'][ $i ] );
+		}
+	}
 	if ( ! empty( $item['children'] ) ) {
 		foreach ( $item['children'] as $c ) {
 			$s       = luxport_mega_service_for( $c['url'], $c['label'] );
@@ -1204,7 +1227,8 @@ function luxport_html_service_mega( $item ) {
 		return '';
 	}
 	$cols = count( $cards ) >= 4 && 0 === count( $cards ) % 2 ? 2 : min( 3, count( $cards ) );
-	$m  = '<div class="lux-mega lux-mega--svc lux-mega--svc' . $cols . '"><div class="lux-mega-in">';
+	$m  = '<div class="lux-mega lux-mega--svc lux-mega--svc' . $cols . ( $groups ? ' lux-mega--groups' : '' ) . '"><div class="lux-mega-in">';
+	$m .= $groups ? '<div class="lux-mega-col">' : '';
 	$m .= '<div class="lux-mega-head"><span>' . esc_html( luxport_t( 'Services' ) ) . '</span><a href="' . esc_url( $item['url'] ) . '">' . esc_html( luxport_t( 'View all services' ) ) . ' ' . luxport_svg( 'arrow-right' ) . '</a></div>';
 	$m .= '<ul class="lux-mega-svc-grid">';
 	foreach ( $cards as $c ) {
@@ -1216,7 +1240,17 @@ function luxport_html_service_mega( $item ) {
 		$m   .= '<span class="lux-mega-go" aria-hidden="true">' . luxport_svg( 'arrow-right' ) . '</span>';
 		$m   .= '</a></li>';
 	}
-	$m .= '</ul></div></div>';
+	$m .= '</ul>';
+	$m .= $groups ? '</div>' : '';
+	foreach ( $groups as $g ) {
+		$m .= '<div class="lux-mega-col lux-mega-group"><div class="lux-mega-head"><a class="lux-mega-title" href="' . esc_url( $g['url'] ) . '">' . esc_html( $g['label'] ) . ' ' . luxport_svg( 'arrow-right' ) . '</a></div><ul class="lux-mega-links">';
+		foreach ( $g['children'] as $c ) {
+			$tgt = ! empty( $c['target'] ) ? ' target="' . esc_attr( $c['target'] ) . '" rel="noopener"' : '';
+			$m  .= '<li><a class="lux-mega-link" href="' . esc_url( $c['url'] ) . '"' . $tgt . '><span class="lux-mega-ico" aria-hidden="true">' . luxport_svg( $c['icon'] ) . '</span><span>' . esc_html( $c['label'] ) . '</span></a></li>';
+		}
+		$m .= '</ul></div>';
+	}
+	$m .= '</div></div>';
 	return $m;
 }
 

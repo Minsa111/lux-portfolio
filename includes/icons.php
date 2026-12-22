@@ -32,6 +32,16 @@ function luxport_icon_paths() {
 		'link'           => '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
 		'download'       => '<path d="M12 4v11"/><path d="M7 10.5l5 5 5-5"/><path d="M5 20h14"/>',
 		'pin'            => '<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
+		'home'           => '<path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5.5h4V20"/>',
+		'store'          => '<path d="M4 9.5L5.5 4h13L20 9.5"/><path d="M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5.5 12.5V20h13v-7.5"/><path d="M10 20v-4h4v4"/>',
+		'helmet'         => '<path d="M3 17.5h18"/><path d="M5 17.5V15a7 7 0 0 1 14 0v2.5"/><path d="M10 13V6.5h4V13"/>',
+		'food'           => '<path d="M7 3v18"/><path d="M4 3v5a3 3 0 0 0 6 0V3"/><path d="M17 21v-7h-3V8c0-3 1.2-5 3-5z"/>',
+		'medical'        => '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8"/><path d="M8 12h8"/>',
+		'bed'            => '<path d="M3 5v14"/><path d="M3 16h18v3"/><path d="M21 16v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11.5" r="1.8"/>',
+		'dumbbell'       => '<path d="M8.5 12h7"/><path d="M6 7v10"/><path d="M8.5 6v12"/><path d="M15.5 6v12"/><path d="M18 7v10"/><path d="M3.5 10.5v3"/><path d="M20.5 10.5v3"/>',
+		'factory'        => '<path d="M3 20h18V9l-5 3.5V9l-5 3.5V4H5z"/><path d="M8 16.5h.01M12 16.5h.01M16 16.5h.01"/>',
+		'school'         => '<path d="M12 5L2.5 9.5 12 14l9.5-4.5z"/><path d="M6.5 11.5V16c1.5 1.5 3.5 2.200 5.5 2.200s4-.7 5.5-2.200v-4.5"/><path d="M21.5 9.5V15"/>',
+		'plane'          => '<path d="M21 3L3 10.5l6.5 3L12.5 20z"/><path d="M9.5 13.5L21 3"/>',
 	);
 }
 

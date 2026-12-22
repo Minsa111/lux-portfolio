@@ -4,7 +4,7 @@ Tags: portfolio, personal website, freelancer, case study, elementor
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 2.5.1
+Stable tag: 2.6.2
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -76,6 +76,15 @@ Give any Elementor container the CSS class "lux" and use the lux- classes inside
 * GitHub (api.github.com): the WordPress admin checks the plugin's GitHub repository for new releases, at most every 6 hours. Only the request itself is sent, no site data. GitHub's privacy statement: https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement
 
 == Changelog ==
+
+= 2.6.2 =
+* Fix: the centered hero name no longer runs off the right edge on screens about 900 to 1230px wide.
+
+= 2.6.1 =
+* Speed: the centered hero photo and name slide in without fading, so they are visible from the first paint (better LCP).
+
+= 2.6.0 =
+* New: the Services mega menu can show a second column of links. Give a sub-item of Services its own sub-items in Appearance → Menus (e.g. "Website per Industri" with one item per sector). Pick each link's icon with the CSS class lux-ico-NAME: home, store, helmet, food, medical, bed, dumbbell, factory, school, plane, or any built-in icon.
 
 = 2.5.1 =
 * New: entrance animation for the centered hero. The glow, photo, name, job title, intro, stats and tech strip appear one after another on page load. Turned off for visitors who prefer reduced motion and in the no-effects look.
