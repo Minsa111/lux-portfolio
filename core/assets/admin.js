@@ -1,4 +1,4 @@
-/* Lux Portfolio settings page: image pickers. */
+/* Lux Core settings page: image pickers. */
 jQuery(function ($) {
   $(document).on('click', '.lux-image-select', function (e) {
     e.preventDefault();

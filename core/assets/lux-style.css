@@ -1,4 +1,4 @@
-/* ===== Lux Portfolio styles (lux-) — shared across pages. Wrap any block in <section class="lux"> to use them. Fonts are enqueued by the plugin. ===== */
+/* ===== Lux Core styles (lux-) — shared across pages. Wrap any block in <section class="lux"> to use them. Fonts are enqueued by the plugin. ===== */
 
 .lux{--g1:168,85,247;--g2:236,72,153;--g3:124,58,237;--bg-rgb:11,6,20;--surface:#130a22;--surface-rgb:19,10,34;--soft:#e9d5ff;--ink:255,255,255;--p1:#a855f7;--p2:#ec4899;--p3:#7c3aed;--bg:#0b0614;--card:rgba(var(--ink),.05);--line:rgba(var(--ink),.1);--txt:#f4ecff;--mut:#b9a8d6;
   position:relative;overflow:hidden;background:var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-serif;line-height:1.6;isolation:isolate}

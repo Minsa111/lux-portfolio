@@ -1,4 +1,4 @@
-/* ===== Lux Portfolio appearance: color themes, effects, layouts, corners, fonts =====
+/* ===== Lux Core appearance: color themes, effects, layouts, corners, fonts =====
    Classes on <html>: lux-t-{theme} lux-light (light themes) lux-fx-{full|subtle|none} lux-l-{classic|editorial} lux-c-{round|soft|square} lux-f-{grotesk|inter|serif}. */
 
 html.lux-t-glow :is(.lux,.lux-header,.lux-sitefoot){--p1:#a855f7;--p2:#ec4899;--p3:#7c3aed;--g1:168,85,247;--g2:236,72,153;--g3:124,58,237;--bg:#0b0614;--bg-rgb:11,6,20;--surface:#130a22;--surface-rgb:19,10,34;--card:rgba(255,255,255,.05);--line:rgba(255,255,255,.1);--txt:#f4ecff;--mut:#b9a8d6;--soft:#e9d5ff;--ink:255,255,255}
