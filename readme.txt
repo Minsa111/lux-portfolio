@@ -4,7 +4,7 @@ Tags: portfolio, personal website, freelancer, case study, elementor
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 2.6.2
+Stable tag: 3.0.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -76,6 +76,10 @@ Give any Elementor container the CSS class "lux" and use the lux- classes inside
 * GitHub (api.github.com): the WordPress admin checks the plugin's GitHub repository for new releases, at most every 6 hours. Only the request itself is sent, no site data. GitHub's privacy statement: https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement
 
 == Changelog ==
+
+= 3.0.0 =
+* The shared parts (color themes and effects, header and footer, icons, settings fields, quote form, updater) moved into a "core" folder, Lux Core, so other Lux plugins can use the same code. When several Lux plugins are active, the newest copy of Lux Core is used.
+* Nothing changes on your site: same look, same settings, same shortcodes. Clear your cache plugin or CDN after updating, because the CSS and JS files have a new address.
 
 = 2.6.2 =
 * Fix: the centered hero name no longer runs off the right edge on screens about 900 to 1230px wide.

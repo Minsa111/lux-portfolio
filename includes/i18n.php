@@ -15,48 +15,23 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 function luxport_has_polylang() {
-	return function_exists( 'pll_current_language' ) && function_exists( 'pll_default_language' );
+	return Lux_Core_Lang::has_polylang();
 }
 
 /** Language of the page being shown: "id" or "en". */
 function luxport_lang() {
 	// Set while rendering a specific post in its own language (e.g. the Yoast helper endpoint).
-	if ( ! empty( $GLOBALS['luxport_force_lang'] ) ) {
-		return (string) $GLOBALS['luxport_force_lang'];
-	}
-	if ( luxport_has_polylang() ) {
-		$l = pll_current_language( 'slug' );
-		if ( $l ) {
-			return $l;
-		}
-		$d = pll_default_language( 'slug' );
-		if ( $d ) {
-			return $d;
-		}
-	}
-	return 0 === strpos( get_locale(), 'id' ) ? 'id' : 'en';
+	return ! empty( $GLOBALS['luxport_force_lang'] ) ? (string) $GLOBALS['luxport_force_lang'] : Lux_Core_Lang::current();
 }
 
 /** Language stored in the main "luxport_settings" option. */
 function luxport_default_lang() {
-	if ( luxport_has_polylang() ) {
-		$d = pll_default_language( 'slug' );
-		if ( $d ) {
-			return $d;
-		}
-	}
-	return 0 === strpos( get_locale(), 'id' ) ? 'id' : 'en';
+	return Lux_Core_Lang::default_lang();
 }
 
 /** All languages the settings page offers tabs for. */
 function luxport_languages() {
-	if ( function_exists( 'pll_languages_list' ) ) {
-		$list = pll_languages_list( array( 'fields' => 'slug' ) );
-		if ( $list ) {
-			return $list;
-		}
-	}
-	return array( luxport_default_lang() );
+	return Lux_Core_Lang::all();
 }
 
 /** Text settings that are shared by all languages (names, numbers in text fields, etc.). */
@@ -65,7 +40,7 @@ function luxport_shared_text_keys() {
 }
 
 function luxport_is_translatable( $key, $type ) {
-	return in_array( $type, array( 'text', 'textarea' ), true ) && ! in_array( $key, luxport_shared_text_keys(), true );
+	return luxport_settings()->is_translatable( $key, $type );
 }
 
 /** Indonesian versions of the default texts. */
@@ -307,13 +282,7 @@ function luxport_t( $text ) {
 
 /** Strings for lux.js. */
 function luxport_js_strings() {
-	$id = 'id' === luxport_lang();
-	return array(
-		'more'      => $id ? 'Lihat %d lagi' : 'Show %d more',
-		'less'      => $id ? 'Tutup' : 'Show less',
-		'openMenu'  => $id ? 'Buka menu' : 'Open menu',
-		'closeMenu' => $id ? 'Tutup menu' : 'Close menu',
-	);
+	return Lux_Core_Lang::js_strings( luxport_lang() );
 }
 
 /** One @id for the person on every page and in every language. */
@@ -346,21 +315,7 @@ add_filter( 'pll_copy_post_metas', 'luxport_pll_copy_metas' );
 
 /** Language switcher items for the header (empty without Polylang). */
 function luxport_language_links() {
-	if ( ! function_exists( 'pll_the_languages' ) ) {
-		return array();
-	}
-	$raw = pll_the_languages( array( 'raw' => 1, 'hide_if_empty' => 0, 'hide_if_no_translation' => 0 ) );
-	$out = array();
-	foreach ( (array) $raw as $l ) {
-		$out[] = array(
-			'slug'    => $l['slug'],
-			'label'   => strtoupper( $l['slug'] ),
-			'name'    => $l['name'],
-			'url'     => $l['url'],
-			'current' => ! empty( $l['current_lang'] ),
-		);
-	}
-	return count( $out ) > 1 ? $out : array();
+	return Lux_Core_Lang::links();
 }
 
 /**

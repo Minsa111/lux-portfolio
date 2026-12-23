@@ -31,6 +31,10 @@ Once installed, the plugin checks this repository's releases. When there is a ne
 
 The tag must match the version in the plugin, or WordPress won't see it as newer.
 
+## Lux Core
+
+`core/` holds the code that every Lux plugin shares: color themes and effects, header and footer, icons, settings fields, quote form and updater. Each Lux plugin ships its own copy and the newest active copy loads, so `core/` must stay backward compatible: add functions, never rename or remove them. Raise the version in `core/lux-core.php` with every change, and copy the folder to the other Lux plugins when they are released.
+
 ## Upgrading from 1.x
 
 Version 2.0.0 renames everything from `lux_` to `luxport_`. On the first page load after the update, the plugin moves the site over: settings, projects, services, FAQ, locations, inquiries, meta fields, menu links, Yoast settings and the shortcodes inside pages and Elementor. Old `[lux_…]` shortcodes keep working on upgraded sites.

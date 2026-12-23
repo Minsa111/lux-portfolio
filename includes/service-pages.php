@@ -130,56 +130,22 @@ function luxport_service_pages_all() {
 
 /** "Jasa SEO & *Ranking*" → escaped HTML with the starred words glowing. */
 function luxport_star_heading( $text ) {
-	$parts = explode( '*', (string) $text );
-	$html  = '';
-	foreach ( $parts as $i => $part ) {
-		$html .= 1 === $i % 2 ? '<span class="lux-shine">' . esc_html( $part ) . '</span>' : esc_html( $part );
-	}
-	return $html;
+	return Lux_Core_Html::star_heading( $text );
 }
 
 /** Plain heading text (stars removed), for schema and titles. */
 function luxport_star_plain( $text ) {
-	return trim( str_replace( '*', '', (string) $text ) );
+	return Lux_Core_Html::star_plain( $text );
 }
 
 /** "Title | text" lines → [[title, text], …] */
 function luxport_pipe_pairs( $text ) {
-	$out = array();
-	foreach ( luxport_split_list( $text, "\n" ) as $line ) {
-		$parts = array_map( 'trim', explode( '|', $line, 2 ) );
-		if ( 2 === count( $parts ) && '' !== $parts[0] && '' !== $parts[1] ) {
-			$out[] = $parts;
-		}
-	}
-	return $out;
+	return Lux_Core_Html::pipe_pairs( $text );
 }
 
 /** "## Heading" + paragraphs → section blocks. */
 function luxport_body_sections( $text ) {
-	$sections = array();
-	$cur      = null;
-	foreach ( preg_split( '/\r\n|\r|\n/', (string) $text ) as $line ) {
-		$line = trim( $line );
-		if ( '' === $line ) {
-			continue;
-		}
-		if ( 0 === strpos( $line, '## ' ) ) {
-			if ( $cur ) {
-				$sections[] = $cur;
-			}
-			$cur = array( 'h' => trim( substr( $line, 3 ) ), 'p' => array() );
-		} else {
-			if ( ! $cur ) {
-				$cur = array( 'h' => '', 'p' => array() );
-			}
-			$cur['p'][] = $line;
-		}
-	}
-	if ( $cur ) {
-		$sections[] = $cur;
-	}
-	return $sections;
+	return Lux_Core_Html::body_sections( $text );
 }
 
 /** Shared "how we work" block (also on the location pages). */
@@ -219,12 +185,7 @@ function luxport_gbp_link( $escaped ) {
 
 /** Optional illustration under a hero: [shortcode image="123"] (attachment ID, alt from the media library). */
 function luxport_hub_image( $id ) {
-	$id = absint( $id );
-	if ( ! $id || ! wp_attachment_is_image( $id ) ) {
-		return '';
-	}
-	$img = wp_get_attachment_image( $id, 'large', false, array( 'class' => 'lux-hub-img-el', 'decoding' => 'async', 'sizes' => '(max-width: 1200px) 100vw, 1200px' ) );
-	return $img ? '<div class="lux-wrap"><figure class="lux-hub-img lux-r">' . $img . '</figure></div>' : '';
+	return Lux_Core_Html::hub_image( $id );
 }
 
 /** FAQ block in the lux-faq style. $faqs = array of [question, answer]. */

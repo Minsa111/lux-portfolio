@@ -169,45 +169,6 @@ function luxport_experience_column_content( $col, $post_id ) {
 }
 add_action( 'manage_luxport_experience_posts_custom_column', 'luxport_experience_column_content', 10, 2 );
 
-function luxport_inquiry_columns( $cols ) {
-	return array(
-		'cb'          => $cols['cb'],
-		'title'       => 'From',
-		'luxport_service' => 'Service',
-		'luxport_budget'  => 'Budget',
-		'luxport_email'   => 'Email',
-		'luxport_mail'    => 'Emailed to you',
-		'date'        => $cols['date'],
-	);
-}
-add_filter( 'manage_luxport_inquiry_posts_columns', 'luxport_inquiry_columns' );
-
-function luxport_inquiry_column_content( $col, $post_id ) {
-	$map = array(
-		'luxport_service' => '_luxport_service',
-		'luxport_budget'  => '_luxport_budget',
-		'luxport_email'   => '_luxport_email',
-	);
-	if ( 'luxport_mail' === $col ) {
-		$mail  = (string) get_post_meta( $post_id, '_luxport_mail', true );
-		$check = (string) get_post_meta( $post_id, '_luxport_check', true );
-		echo '' === $mail ? '—' : ( 'sent' === $mail ? 'Sent' : '<span style="color:#b32d2e">Failed: ' . esc_html( $mail ) . '</span>' );
-		if ( $check ) {
-			echo '<br><small style="color:#996800">' . esc_html( $check ) . '</small>';
-		}
-		return;
-	}
-	if ( isset( $map[ $col ] ) ) {
-		$val = get_post_meta( $post_id, $map[ $col ], true );
-		if ( 'luxport_email' === $col && $val ) {
-			echo '<a href="mailto:' . esc_attr( $val ) . '">' . esc_html( $val ) . '</a>';
-		} else {
-			echo esc_html( $val );
-		}
-	}
-}
-add_action( 'manage_luxport_inquiry_posts_custom_column', 'luxport_inquiry_column_content', 10, 2 );
-
 /** "Jan 2022 – Present" */
 function luxport_experience_dates( $post_id ) {
 	$start   = get_post_meta( $post_id, '_luxport_start', true );

@@ -15,69 +15,32 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /** "Heading <span class=lux-shine>glowing words</span>" */
 function luxport_heading( $text, $glow ) {
-	$out = esc_html( $text );
-	if ( '' !== trim( (string) $glow ) ) {
-		$out .= ' <span class="lux-shine">' . esc_html( $glow ) . '</span>';
-	}
-	return $out;
+	return Lux_Core_Html::heading( $text, $glow );
 }
 
 /** Gradient SVG placeholder used until a real image is uploaded. */
 function luxport_placeholder( $kind, $label = '', $variant = 0 ) {
-	$pairs = array( array( '#7c3aed', '#ec4899' ), array( '#ec4899', '#3b0764' ), array( '#a855f7', '#f472b6' ), array( '#6d28d9', '#db2777' ) );
-	$c     = $pairs[ $variant % count( $pairs ) ];
-	if ( 'avatar' === $kind ) {
-		$svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='{$c[0]}'/><stop offset='1' stop-color='{$c[1]}'/></linearGradient></defs><rect width='400' height='400' fill='url(#g)'/><circle cx='200' cy='165' r='72' fill='#fff' fill-opacity='.85'/><path d='M60 400c0-85 63-150 140-150s140 65 140 150z' fill='#fff' fill-opacity='.85'/></svg>";
-	} elseif ( 'portrait' === $kind ) {
-		$svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'><defs><linearGradient id='g' x1='0' y1='1' x2='1' y2='0'><stop offset='0' stop-color='#ec4899'/><stop offset='.6' stop-color='#a855f7'/><stop offset='1' stop-color='#1e1035'/></linearGradient></defs><rect width='400' height='500' fill='url(#g)'/><circle cx='200' cy='200' r='80' fill='#fff' fill-opacity='.8'/><path d='M50 500c0-100 67-170 150-170s150 70 150 170z' fill='#fff' fill-opacity='.8'/></svg>";
-	} else {
-		$label = htmlspecialchars( mb_substr( $label, 0, 36 ), ENT_QUOTES | ENT_XML1, 'UTF-8' );
-		$svg   = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 400'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='{$c[0]}'/><stop offset='1' stop-color='{$c[1]}'/></linearGradient></defs><rect width='640' height='400' fill='url(#g)'/><rect x='70' y='60' width='500' height='300' rx='14' fill='#0b0614' fill-opacity='.55'/><circle cx='95' cy='82' r='6' fill='#fff' fill-opacity='.6'/><circle cx='115' cy='82' r='6' fill='#fff' fill-opacity='.6'/><circle cx='135' cy='82' r='6' fill='#fff' fill-opacity='.6'/><text x='320' y='225' font-family='Arial,sans-serif' font-size='24' font-weight='700' fill='#fff' text-anchor='middle'>{$label}</text></svg>";
-	}
-	return 'data:image/svg+xml;charset=UTF-8,' . rawurlencode( $svg );
+	return Lux_Core_Html::placeholder( $kind, $label, $variant );
 }
 
 function luxport_image_tag( $attachment_id, $size, $fallback, $alt, $extra = '', $priority = false ) {
-	$attachment_id = (int) $attachment_id;
-	$load          = $priority ? array( 'loading' => 'eager', 'fetchpriority' => 'high', 'decoding' => 'async' ) : array( 'loading' => 'lazy' );
-	if ( $attachment_id && wp_attachment_is_image( $attachment_id ) ) {
-		return wp_get_attachment_image( $attachment_id, $size, false, array_merge( array( 'alt' => $alt ), $load ) );
-	}
-	return '<img src="' . esc_attr( $fallback ) . '" alt="' . esc_attr( $alt ) . '"' . $extra . ( $priority ? ' fetchpriority="high"' : ' loading="lazy"' ) . '>';
+	return Lux_Core_Html::image_tag( $attachment_id, $size, $fallback, $alt, $extra, $priority );
 }
 
 function luxport_split_list( $text, $sep = ',' ) {
-	$parts = ',' === $sep ? explode( ',', (string) $text ) : preg_split( '/\r\n|\r|\n/', (string) $text );
-	return array_values( array_filter( array_map( 'trim', $parts ), 'strlen' ) );
+	return Lux_Core_Html::split_list( $text, $sep );
 }
 
 function luxport_whatsapp_url() {
-	$num = preg_replace( '/\D/', '', (string) luxport_opt( 'whatsapp' ) );
-	if ( ! $num ) {
-		return '';
-	}
-	// wa.me needs the country code: local Indonesian numbers (08…) become 628…
-	if ( 0 === strpos( $num, '0' ) ) {
-		$num = '62' . substr( $num, 1 );
-	}
-	$msg = luxport_opt( 'whatsapp_message' );
-	return 'https://wa.me/' . $num . ( $msg ? '?text=' . rawurlencode( $msg ) : '' );
+	return Lux_Core_Html::whatsapp_url( luxport_opt( 'whatsapp' ), luxport_opt( 'whatsapp_message' ) );
 }
 
 function luxport_query( $type, $limit = -1 ) {
-	return get_posts(
-		array(
-			'post_type'        => $type,
-			'post_status'      => 'publish',
-			'posts_per_page'   => $limit > 0 ? $limit : -1,
-			'orderby'          => array( 'menu_order' => 'ASC', 'date' => 'DESC' ),
-			'suppress_filters' => false,
-		)
-	);
+	return Lux_Core_Html::query( $type, $limit );
 }
 
 function luxport_rich_text( $html ) {
-	return wp_kses_post( wpautop( $html ) );
+	return Lux_Core_Html::rich_text( $html );
 }
 
 /** First of the "Also known as" names ("Alex, AJ" → "Alex"). */
@@ -88,12 +51,7 @@ function luxport_first_alt() {
 
 /** "A, B and C" */
 function luxport_join( $items ) {
-	$items = array_values( array_filter( $items, 'strlen' ) );
-	if ( count( $items ) < 2 ) {
-		return implode( '', $items );
-	}
-	$last = array_pop( $items );
-	return implode( ', ', $items ) . ' ' . luxport_t( 'and' ) . ' ' . $last;
+	return Lux_Core_Html::join( $items, luxport_t( 'and' ) );
 }
 
 /**
@@ -125,12 +83,7 @@ function luxport_tokens( $text ) {
 /** Outer wrapper with the animated background. */
 function luxport_wrap( $inner, $id = '' ) {
 	luxport_require_assets();
-	$id_attr = $id ? ' id="' . esc_attr( $id ) . '"' : '';
-	return '<section class="lux lux-bleed"' . $id_attr . '>'
-		. '<div class="lux-bg" aria-hidden="true"><div class="lux-blob b1"></div><div class="lux-blob b2"></div><div class="lux-blob b3"></div><div class="lux-blob b4"></div><div class="lux-blob b5"></div><div class="lux-grid"></div></div>'
-		. '<div class="lux-cursor" aria-hidden="true"></div>'
-		. $inner
-		. '</section>';
+	return Lux_Core_Html::wrap( $inner, $id );
 }
 
 /* ---------- sections ---------- */
@@ -224,11 +177,10 @@ function luxport_html_hero_centered() {
 	// Tech stack marquee: the list twice, the copy hidden from screen readers, so the loop is seamless.
 	$stack = isset( $a['hero_stack'] ) ? luxport_split_list( str_replace( array( "\r", "\n" ), ',', $a['hero_stack'] ) ) : array();
 	if ( $stack ) {
-		require_once __DIR__ . '/stack-icons.php';
 		$items = '';
 		foreach ( $stack as $t ) {
 			// Known tools show their logo (name kept as title and label); unknown ones fall back to text.
-			$icon = luxport_stack_icon( $t );
+			$icon = Lux_Core_Icons::stack( $t );
 			if ( $icon ) {
 				$items .= '<li title="' . esc_attr( $t ) . '"><svg viewBox="0 0 24 24" role="img" aria-label="' . esc_attr( $t ) . '"><title>' . esc_html( $t ) . '</title><path d="' . esc_attr( $icon[2] ) . '"/></svg></li>';
 			} else {
@@ -287,7 +239,6 @@ function luxport_html_hero() {
  * up to three even rows. Tools with a bundled logo show logo + name, the rest a text chip.
  */
 function luxport_html_skills_marquee( $text ) {
-	require_once __DIR__ . '/stack-icons.php';
 	$rows = array();
 	foreach ( preg_split( '/\r\n|\r|\n/', (string) $text ) as $line ) {
 		$items = luxport_split_list( $line );
@@ -306,7 +257,7 @@ function luxport_html_skills_marquee( $text ) {
 	foreach ( $rows as $i => $items ) {
 		$lis = '';
 		foreach ( $items as $t ) {
-			$icon = luxport_stack_icon( $t );
+			$icon = Lux_Core_Icons::stack( $t );
 			if ( $icon ) {
 				// Brand color on hover, except near-black brands that would vanish on dark themes.
 				$hex = $icon[1];
@@ -905,7 +856,7 @@ function luxport_html_faq() {
 
 /** Plain text for schema: no tags, collapsed whitespace. */
 function luxport_plain( $html ) {
-	return trim( preg_replace( '/\s+/', ' ', wp_strip_all_tags( (string) $html ) ) );
+	return Lux_Core_Html::plain( $html );
 }
 
 /**
@@ -1057,65 +1008,29 @@ function luxport_schema_jsonld( $include_faq = true ) {
 
 /** Does a menu already link to this address (same path and #anchor) or carry this label? */
 function luxport_items_have_link( $items, $url, $label = '' ) {
-	$key = function ( $u ) {
-		$u = (string) $u;
-		return untrailingslashit( strtolower( (string) wp_parse_url( $u, PHP_URL_PATH ) ) ) . '#' . (string) wp_parse_url( $u, PHP_URL_FRAGMENT );
-	};
-	$want  = $key( $url );
-	$label = strtolower( trim( wp_strip_all_tags( (string) $label ) ) );
-	foreach ( (array) $items as $it ) {
-		if ( $key( isset( $it['url'] ) ? $it['url'] : '' ) === $want ) {
-			return true;
-		}
-		if ( '' !== $label && strtolower( trim( wp_strip_all_tags( (string) ( isset( $it['label'] ) ? $it['label'] : '' ) ) ) ) === $label ) {
-			return true;
-		}
-	}
-	return false;
+	return Lux_Core_Html::items_have_link( $items, $url, $label );
 }
 
 /* ---------- site header: [luxport_header] (put it in the Ultimate Addons header template) ---------- */
 
 /** Icon picked for a menu item with a CSS class like lux-ico-home (Appearance → Menus → CSS Classes). */
 function luxport_menu_icon( $classes ) {
-	foreach ( (array) $classes as $c ) {
-		if ( 0 === strpos( (string) $c, 'lux-ico-' ) ) {
-			return substr( $c, 8 );
-		}
-	}
-	return 'spark';
+	return Lux_Core_Html::menu_icon( $classes );
 }
 
 function luxport_header_items() {
 	$o    = luxport_get_settings();
 	$home = home_url( '/' );
-	$menu = trim( (string) $o['header_menu'] );
-	if ( $menu ) {
-		$items = wp_get_nav_menu_items( is_numeric( $menu ) ? (int) $menu : $menu );
-		if ( $items ) {
-			$tree = array();
-			foreach ( $items as $it ) {
-				$tree[ (int) $it->menu_item_parent ][] = $it;
-			}
-			$out = array();
-			foreach ( isset( $tree[0] ) ? $tree[0] : array() as $it ) {
-				$children = array();
-				foreach ( isset( $tree[ (int) $it->ID ] ) ? $tree[ (int) $it->ID ] : array() as $c ) {
-					$subs = array();
-					foreach ( isset( $tree[ (int) $c->ID ] ) ? $tree[ (int) $c->ID ] : array() as $g ) {
-						$subs[] = array( 'label' => $g->title, 'url' => $g->url, 'target' => $g->target, 'icon' => luxport_menu_icon( $g->classes ) );
-					}
-					$children[] = array( 'label' => $c->title, 'url' => $c->url, 'target' => $c->target, 'children' => $subs );
-				}
-				$mega  = in_array( 'lux-mega', (array) $it->classes, true ) || luxport_is_portfolio_url( $it->url );
-				$svc   = ! $mega && ( in_array( 'lux-mega-services', (array) $it->classes, true ) || luxport_is_services_url( $it->url ) );
-				$out[] = array( 'label' => $it->title, 'url' => $it->url, 'target' => $it->target, 'children' => $children, 'mega' => $mega, 'mega_svc' => $svc );
-			}
-			return $out;
-		}
+	$out  = array();
+	foreach ( Lux_Core_Site::menu_tree( $o['header_menu'] ) as $it ) {
+		$it['mega']     = in_array( 'lux-mega', $it['classes'], true ) || luxport_is_portfolio_url( $it['url'] );
+		$it['mega_svc'] = ! $it['mega'] && ( in_array( 'lux-mega-services', $it['classes'], true ) || luxport_is_services_url( $it['url'] ) );
+		$out[]          = $it;
+	}
+	if ( $out ) {
+		return $out;
 	}
 	// No menu chosen: link to the portfolio sections that are switched on.
-	$out = array();
 	if ( $o['show_about'] ) {
 		$out[] = array( 'label' => luxport_t( 'About' ), 'url' => $home . '#lux-about' );
 	}
@@ -1223,35 +1138,7 @@ function luxport_html_service_mega( $item ) {
 			);
 		}
 	}
-	if ( ! $cards ) {
-		return '';
-	}
-	$cols = count( $cards ) >= 4 && 0 === count( $cards ) % 2 ? 2 : min( 3, count( $cards ) );
-	$m  = '<div class="lux-mega lux-mega--svc lux-mega--svc' . $cols . ( $groups ? ' lux-mega--groups' : '' ) . '"><div class="lux-mega-in">';
-	$m .= $groups ? '<div class="lux-mega-col">' : '';
-	$m .= '<div class="lux-mega-head"><span>' . esc_html( luxport_t( 'Services' ) ) . '</span><a href="' . esc_url( $item['url'] ) . '">' . esc_html( luxport_t( 'View all services' ) ) . ' ' . luxport_svg( 'arrow-right' ) . '</a></div>';
-	$m .= '<ul class="lux-mega-svc-grid">';
-	foreach ( $cards as $c ) {
-		$desc = $c['desc'] ? wp_trim_words( $c['desc'], 14, '…' ) : '';
-		$tgt  = ! empty( $c['target'] ) ? ' target="' . esc_attr( $c['target'] ) . '" rel="noopener"' : '';
-		$m   .= '<li><a class="lux-mega-svc" href="' . esc_url( $c['url'] ) . '"' . $tgt . '>';
-		$m   .= '<span class="lux-mega-ico" aria-hidden="true">' . luxport_service_svg( $c['icon'] ) . '</span>';
-		$m   .= '<span class="lux-mega-txt"><strong>' . esc_html( $c['label'] ) . '</strong>' . ( $desc ? '<small>' . esc_html( $desc ) . '</small>' : '' ) . '</span>';
-		$m   .= '<span class="lux-mega-go" aria-hidden="true">' . luxport_svg( 'arrow-right' ) . '</span>';
-		$m   .= '</a></li>';
-	}
-	$m .= '</ul>';
-	$m .= $groups ? '</div>' : '';
-	foreach ( $groups as $g ) {
-		$m .= '<div class="lux-mega-col lux-mega-group"><div class="lux-mega-head"><a class="lux-mega-title" href="' . esc_url( $g['url'] ) . '">' . esc_html( $g['label'] ) . ' ' . luxport_svg( 'arrow-right' ) . '</a></div><ul class="lux-mega-links">';
-		foreach ( $g['children'] as $c ) {
-			$tgt = ! empty( $c['target'] ) ? ' target="' . esc_attr( $c['target'] ) . '" rel="noopener"' : '';
-			$m  .= '<li><a class="lux-mega-link" href="' . esc_url( $c['url'] ) . '"' . $tgt . '><span class="lux-mega-ico" aria-hidden="true">' . luxport_svg( $c['icon'] ) . '</span><span>' . esc_html( $c['label'] ) . '</span></a></li>';
-		}
-		$m .= '</ul></div>';
-	}
-	$m .= '</div></div>';
-	return $m;
+	return Lux_Core_Site::service_mega( $cards, $groups, $item['url'], array( 'services' => luxport_t( 'Services' ), 'all' => luxport_t( 'View all services' ) ) );
 }
 
 /** Is this link the portfolio index (/portfolio/, /en/portfolio/ or #lux-work)? */
@@ -1312,22 +1199,12 @@ function luxport_html_mega_menu( $item ) {
 
 function luxport_html_site_header() {
 	luxport_require_assets();
-	$o    = luxport_get_settings();
-	$home = home_url( '/' );
-	$id   = 'lux-menu-' . wp_rand( 100, 999 );
-
+	$o         = luxport_get_settings();
 	$logo_attr = array( 'class' => 'lux-header-logo-img', 'alt' => $o['brand_name'] . $o['brand_accent'] );
 	$logo      = $o['header_logo'] ? luxport_appearance_logo( wp_get_attachment_image( (int) $o['header_logo'], 'medium', false, $logo_attr ), $logo_attr ) : '';
-	if ( ! $logo ) {
-		$logo = '<span class="lux-logo-dot" aria-hidden="true"></span><span class="lux-logo-text">' . esc_html( $o['brand_name'] ) . '<span>' . esc_html( $o['brand_accent'] ) . '</span></span>';
-	}
-
-	$h  = '<header class="lux-header' . ( $o['header_sticky'] ? ' is-sticky' : '' ) . '" data-lux-header>';
-	$h .= '<div class="lux-header-in">';
-	$h .= '<a class="lux-logo lux-header-logo" href="' . esc_url( $home ) . '" rel="home">' . $logo . '</a>';
-	$h .= '<nav class="lux-menu" id="' . esc_attr( $id ) . '" aria-label="' . esc_attr( luxport_t( 'Main menu' ) ) . '"><ul>';
+	$items     = luxport_header_items();
 	$mega_done = false;
-	foreach ( luxport_header_items() as $it ) {
+	foreach ( $items as &$it ) {
 		$mega = '';
 		if ( ! empty( $it['mega_svc'] ) && ! empty( $o['header_mega_svc'] ) ) {
 			$mega = luxport_html_service_mega( $it );
@@ -1342,41 +1219,25 @@ function luxport_html_site_header() {
 				}
 			}
 		}
-		$has   = ! empty( $it['children'] ) && ! $mega;
-		$cls   = $mega ? 'has-sub has-mega' : ( $has ? 'has-sub' : '' );
-		$tgt   = ! empty( $it['target'] ) ? ' target="' . esc_attr( $it['target'] ) . '" rel="noopener"' : '';
-		$h    .= '<li' . ( $cls ? ' class="' . $cls . '"' : '' ) . '><a href="' . esc_url( $it['url'] ) . '"' . $tgt . ( $mega ? ' aria-haspopup="true"' : '' ) . '>' . esc_html( $it['label'] ) . ( $has || $mega ? ' <i aria-hidden="true"></i>' : '' ) . '</a>';
-		$h    .= $mega;
-		if ( $has ) {
-			$h .= '<ul class="lux-sub">';
-			foreach ( $it['children'] as $c ) {
-				$ct = ! empty( $c['target'] ) ? ' target="' . esc_attr( $c['target'] ) . '" rel="noopener"' : '';
-				$h .= '<li><a href="' . esc_url( $c['url'] ) . '"' . $ct . '>' . esc_html( $c['label'] ) . '</a></li>';
-			}
-			$h .= '</ul>';
-		}
-		$h .= '</li>';
+		$it['mega_html'] = $mega;
 	}
-	if ( $o['header_cta'] ) {
-		$h .= '<li class="lux-menu-cta"><a class="lux-btn primary" href="' . esc_url( luxport_contact_or( $o['header_cta_url'] ) ) . '">' . esc_html( $o['header_cta'] ) . '</a></li>';
-	}
-	$h .= '</ul></nav>';
-	$h .= '<div class="lux-header-right">';
-	$switch = $o['header_langs'] ? luxport_language_links() : array();
-	if ( $switch ) {
-		$h .= '<div class="lux-lang" role="navigation" aria-label="' . esc_attr( luxport_t( 'Language' ) ) . '">';
-		foreach ( $switch as $l ) {
-			$h .= '<a href="' . esc_url( $l['url'] ) . '" hreflang="' . esc_attr( $l['slug'] ) . '" lang="' . esc_attr( $l['slug'] ) . '" title="' . esc_attr( $l['name'] ) . '"' . ( $l['current'] ? ' class="is-current" aria-current="true"' : '' ) . '>' . esc_html( $l['label'] ) . '</a>';
-		}
-		$h .= '</div>';
-	}
-	if ( $o['header_cta'] ) {
-		$h .= '<a class="lux-btn primary lux-header-cta" href="' . esc_url( luxport_contact_or( $o['header_cta_url'] ) ) . '">' . esc_html( $o['header_cta'] ) . '</a>';
-	}
-	$h .= '<button type="button" class="lux-burger" aria-expanded="false" aria-controls="' . esc_attr( $id ) . '" aria-label="' . esc_attr( luxport_t( 'Open menu' ) ) . '"><span></span><span></span><span></span></button>';
-	$h .= '</div>';
-	$h .= '</div></header>';
-	return $h;
+	unset( $it );
+	return Lux_Core_Site::header(
+		array(
+			'logo'    => $logo ? $logo : Lux_Core_Site::text_logo( $o['brand_name'], $o['brand_accent'] ),
+			'home'    => home_url( '/' ),
+			'sticky'  => $o['header_sticky'],
+			'cta'     => $o['header_cta'],
+			'cta_url' => luxport_contact_or( $o['header_cta_url'] ),
+			'langs'   => $o['header_langs'] ? luxport_language_links() : array(),
+			'items'   => $items,
+			'labels'  => array(
+				'main'     => luxport_t( 'Main menu' ),
+				'language' => luxport_t( 'Language' ),
+				'open'     => luxport_t( 'Open menu' ),
+			),
+		)
+	);
 }
 
 /**
@@ -1399,17 +1260,7 @@ function luxport_contact_or( $url ) {
 
 /** "/#lux-contact" → https://example.com/#lux-contact (works from every page). */
 function luxport_header_url( $url ) {
-	$url = trim( (string) $url );
-	if ( '' === $url ) {
-		return home_url( '/#lux-contact' );
-	}
-	if ( 0 === strpos( $url, '#' ) ) {
-		return home_url( '/' . $url );
-	}
-	if ( 0 === strpos( $url, '/' ) ) {
-		return home_url( $url );
-	}
-	return $url;
+	return Lux_Core_Html::url( $url );
 }
 
 add_shortcode( 'luxport_header', 'luxport_html_site_header' );
@@ -1420,27 +1271,7 @@ function luxport_html_site_footer() {
 	luxport_require_assets();
 	$o    = luxport_get_settings();
 	$home = home_url( '/' );
-
 	$logo = $o['footer_logo'] ? wp_get_attachment_image( (int) $o['footer_logo'], 'medium_large', false, array( 'class' => 'lux-foot-logo-img', 'alt' => $o['brand_name'] . $o['brand_accent'], 'loading' => 'lazy' ) ) : '';
-	if ( ! $logo ) {
-		$logo = '<span class="lux-logo-dot" aria-hidden="true"></span><span class="lux-logo-text">' . esc_html( $o['brand_name'] ) . '<span>' . esc_html( $o['brand_accent'] ) . '</span></span>';
-	}
-
-	// Column 1: brand.
-	$f  = '<footer class="lux-sitefoot"><div class="lux-sitefoot-in">';
-	$f .= '<div class="lux-sitefoot-brand"><a class="lux-sitefoot-logo" href="' . esc_url( $home ) . '" rel="home">' . $logo . '</a>';
-	if ( $o['footer_about'] ) {
-		$f .= '<p>' . esc_html( $o['footer_about'] ) . '</p>';
-	}
-	$social = luxport_social_links( $o );
-	if ( $social ) {
-		$f .= '<div class="lux-sitefoot-social">';
-		foreach ( $social as $label => $link ) {
-			$f .= luxport_social_link_html( $label, $link );
-		}
-		$f .= '</div>';
-	}
-	$f .= '</div>';
 
 	// Column 2: menu (a chosen WordPress menu, or the same links as the header).
 	$items = array();
@@ -1459,20 +1290,15 @@ function luxport_html_site_footer() {
 			$items[] = array( 'label' => $o['contact_nav'], 'url' => luxport_contact_link() );
 		}
 	}
-	$f .= '<nav class="lux-sitefoot-col" aria-label="' . esc_attr( luxport_t( 'Footer menu' ) ) . '"><h3>' . esc_html( luxport_t( 'Menu' ) ) . '</h3><ul>';
-	foreach ( $items as $it ) {
-		$f .= '<li><a href="' . esc_url( $it['url'] ) . '">' . esc_html( $it['label'] ) . '</a></li>';
-	}
-	$f .= '</ul></nav>';
+	$f = Lux_Core_Site::footer_links( luxport_t( 'Menu' ), $items, luxport_t( 'Footer menu' ) );
 
 	// Column 3: services.
-	$services = $o['show_services'] ? luxport_query( 'luxport_service' ) : array();
+	$services = array();
+	foreach ( $o['show_services'] ? luxport_query( 'luxport_service' ) : array() as $svc ) {
+		$services[] = array( 'label' => get_the_title( $svc ), 'url' => $home . '#lux-services' );
+	}
 	if ( $services ) {
-		$f .= '<div class="lux-sitefoot-col"><h3>' . esc_html( $o['svc_nav'] ) . '</h3><ul>';
-		foreach ( $services as $svc ) {
-			$f .= '<li><a href="' . esc_url( $home . '#lux-services' ) . '">' . esc_html( get_the_title( $svc ) ) . '</a></li>';
-		}
-		$f .= '</ul></div>';
+		$f .= Lux_Core_Site::footer_links( $o['svc_nav'], $services );
 	}
 
 	// Column 4: contact.
@@ -1497,11 +1323,19 @@ function luxport_html_site_footer() {
 	}
 	$f .= '</div>';
 
-	// Bottom bar.
-	$f .= '</div><div class="lux-sitefoot-bar"><span>' . esc_html( str_replace( '{year}', gmdate( 'Y' ), $o['footer_text'] ) ) . luxport_credit_html() . '</span>';
-	$f .= '<a href="#top" class="lux-totop" data-lux-totop>' . esc_html( luxport_t( 'Back to top' ) ) . ' ' . luxport_svg( 'arrow-up' ) . '</a></div>';
-	$f .= '</footer>';
-	return $f;
+	return Lux_Core_Site::footer(
+		array(
+			'logo'     => $logo ? $logo : Lux_Core_Site::text_logo( $o['brand_name'], $o['brand_accent'] ),
+			'home'     => $home,
+			'about'    => $o['footer_about'],
+			'social'   => luxport_social_links( $o ),
+			'settings' => $o,
+			'columns'  => $f,
+			'text'     => $o['footer_text'],
+			'credit'   => luxport_credit_html(),
+			'top'      => luxport_t( 'Back to top' ),
+		)
+	);
 }
 add_shortcode( 'luxport_footer', 'luxport_html_site_footer' );
 
@@ -1686,49 +1520,16 @@ add_filter( 'wpseo_schema_webpage', 'luxport_yoast_webpage' );
 
 /** The quote form (alerts + form), used by [luxport_contact] and [luxport_contact_page]. */
 function luxport_html_quote_form() {
-	$o      = luxport_get_settings();
-	$status = isset( $_GET['luxport_sent'] ) ? sanitize_key( wp_unslash( $_GET['luxport_sent'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only.
-	$html   = '';
-	$messages = array(
-		'1'       => array( 'ok', $o['form_success'] ),
-		'missing' => array( 'err', luxport_t( 'Please fill in your name, a valid email and a message.' ) ),
-		'expired' => array( 'err', luxport_t( 'The form expired — please try again.' ) ),
-		'slow'    => array( 'err', luxport_t( 'Too many requests — please wait a few minutes or message me on WhatsApp.' ) ),
+	$o = luxport_get_settings();
+	return luxport_form()->render(
+		array(
+			'success'  => $o['form_success'],
+			'slow'     => luxport_t( 'Too many requests — please wait a few minutes or message me on WhatsApp.' ),
+			'message'  => luxport_t( 'Tell me about your project' ),
+			'services' => wp_list_pluck( luxport_query( 'luxport_service' ), 'post_title' ),
+			'budgets'  => luxport_split_list( $o['budget_options'], "\n" ),
+		)
 	);
-	if ( isset( $messages[ $status ] ) ) {
-		$html .= '<div class="lux-alert lux-alert-' . esc_attr( $messages[ $status ][0] ) . '" role="status">' . esc_html( $messages[ $status ][1] ) . '</div>';
-	}
-
-	$back     = is_singular() ? get_permalink() : home_url( '/' );
-	$services = wp_list_pluck( luxport_query( 'luxport_service' ), 'post_title' );
-	$budgets  = luxport_split_list( $o['budget_options'], "\n" );
-
-	$html .= '<form class="lux-form" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
-	$html .= '<input type="hidden" name="action" value="luxport_quote">';
-	$html .= wp_nonce_field( 'luxport_quote', 'luxport_quote_nonce', false, false );
-	$html .= '<input type="hidden" name="luxport_back" value="' . esc_url( $back ) . '">';
-	$html .= '<div class="lux-hp" aria-hidden="true"><label>Leave this empty <input type="text" name="luxport_hpf" value="" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore></label></div><input type="hidden" name="luxport_js" value="">';
-	$html .= '<div class="lux-form-grid">';
-	$html .= '<label>' . esc_html( luxport_t( 'Your name' ) ) . ' *<input type="text" name="luxport_name" required autocomplete="name"></label>';
-	$html .= '<label>' . esc_html( luxport_t( 'Email' ) ) . ' *<input type="email" name="luxport_email" required autocomplete="email"></label>';
-	$html .= '<label>' . esc_html( luxport_t( 'WhatsApp (optional)' ) ) . '<input type="tel" name="luxport_phone" autocomplete="tel"></label>';
-	$html .= '<label>' . esc_html( luxport_t( 'Service' ) ) . '<select name="luxport_service">';
-	foreach ( $services as $s ) {
-		$html .= '<option value="' . esc_attr( $s ) . '">' . esc_html( $s ) . '</option>';
-	}
-	$html .= '<option value="' . esc_attr( luxport_t( 'Something else' ) ) . '">' . esc_html( luxport_t( 'Something else' ) ) . '</option></select></label>';
-	if ( $budgets ) {
-		$html .= '<label class="lux-span2">' . esc_html( luxport_t( 'Budget' ) ) . '<select name="luxport_budget">';
-		foreach ( $budgets as $b ) {
-			$html .= '<option value="' . esc_attr( $b ) . '">' . esc_html( $b ) . '</option>';
-		}
-		$html .= '</select></label>';
-	}
-	$html .= '<label class="lux-span2">' . esc_html( luxport_t( 'Tell me about your project' ) ) . ' *<textarea name="luxport_message" rows="5" required></textarea></label>';
-	$html .= '</div>';
-	$html .= '<button type="submit" class="lux-btn primary">' . esc_html( luxport_t( 'Send request' ) ) . ' ' . luxport_svg( 'arrow-right' ) . '</button>';
-	$html .= '</form>';
-	return $html;
 }
 
 /**
@@ -1755,13 +1556,7 @@ function luxport_social_links( $o = null ) {
 
 /** One social link: the network name, plus the username when one is set. */
 function luxport_social_link_html( $label, $link, $rel = 'noopener me' ) {
-	$user = trim( (string) $link[1] );
-	$net  = in_array( $label, array( 'LinkedIn', 'GitHub', 'Instagram' ), true ) ? strtolower( $label ) : 'other';
-	$text = '<span class="lux-soc-ico">' . luxport_channel_icon( $net ) . '</span>' . ( $user
-		? '<span class="lux-soc-net">' . esc_html( $label ) . '</span><span class="lux-soc-user">' . esc_html( $user ) . '</span>'
-		: '<span class="lux-soc-net">' . esc_html( $label ) . '</span>' );
-	$aria = $user ? ' aria-label="' . esc_attr( $label . ': ' . $user ) . '"' : '';
-	return '<a class="lux-soc' . ( $user ? ' has-user' : '' ) . '" href="' . esc_url( $link[0] ) . '" target="_blank" rel="' . esc_attr( $rel ) . '"' . $aria . '>' . $text . '</a>';
+	return Lux_Core_Site::social_link( $label, $link, luxport_get_settings(), $rel );
 }
 
 function luxport_html_footer() {

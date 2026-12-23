@@ -273,17 +273,28 @@ function luxport_settings_schema() {
 	);
 }
 
+/** @return Lux_Core_Settings */
+function luxport_settings() {
+	static $settings = null;
+	if ( null === $settings ) {
+		$settings = new Lux_Core_Settings(
+			array(
+				'option' => 'luxport_settings',
+				'prefix' => 'luxport',
+				'schema' => 'luxport_settings_schema',
+				'texts'  => function ( $lang ) {
+					return 'id' === $lang ? luxport_defaults_id() : array();
+				},
+				'shared' => luxport_shared_text_keys(),
+				'lang'   => 'luxport_lang',
+			)
+		);
+	}
+	return $settings;
+}
+
 function luxport_settings_defaults( $lang = 'en' ) {
-	$defaults = array();
-	foreach ( luxport_settings_schema() as $section ) {
-		foreach ( $section['fields'] as $key => $field ) {
-			$defaults[ $key ] = $field[2];
-		}
-	}
-	if ( 'id' === $lang ) {
-		$defaults = array_merge( $defaults, luxport_defaults_id() );
-	}
-	return $defaults;
+	return luxport_settings()->defaults( $lang );
 }
 
 /**
@@ -291,34 +302,11 @@ function luxport_settings_defaults( $lang = 'en' ) {
  * other languages use "luxport_settings_{slug}" for texts and share everything else.
  */
 function luxport_get_settings( $lang = null ) {
-	static $cache = array();
-	$lang = $lang ? $lang : luxport_lang();
-	if ( isset( $cache[ $lang ] ) ) {
-		return $cache[ $lang ];
-	}
-	$main = get_option( 'luxport_settings', array() );
-	$main = is_array( $main ) ? $main : array();
-	if ( $lang === luxport_default_lang() ) {
-		$out = array_merge( luxport_settings_defaults( $lang ), $main );
-	} else {
-		$shared = array();
-		foreach ( luxport_settings_schema() as $section ) {
-			foreach ( $section['fields'] as $key => $field ) {
-				if ( ! luxport_is_translatable( $key, $field[1] ) && array_key_exists( $key, $main ) ) {
-					$shared[ $key ] = $main[ $key ];
-				}
-			}
-		}
-		$own = get_option( 'luxport_settings_' . $lang, array() );
-		$out = array_merge( luxport_settings_defaults( $lang ), $shared, is_array( $own ) ? $own : array() );
-	}
-	$cache[ $lang ] = $out;
-	return $out;
+	return luxport_settings()->get( $lang );
 }
 
 function luxport_opt( $key ) {
-	$opts = luxport_get_settings();
-	return isset( $opts[ $key ] ) ? $opts[ $key ] : '';
+	return luxport_settings()->opt( $key );
 }
 
 /* ---------- admin menu ---------- */
@@ -338,86 +326,23 @@ function luxport_admin_menu() {
 add_action( 'admin_menu', 'luxport_admin_menu', 9 );
 
 function luxport_register_settings() {
-	register_setting(
-		'luxport_settings_group',
-		'luxport_settings',
-		array(
-			'type'              => 'array',
-			'sanitize_callback' => 'luxport_sanitize_settings',
-		)
-	);
-	foreach ( luxport_languages() as $lang ) {
-		if ( $lang === luxport_default_lang() ) {
-			continue;
-		}
-		register_setting(
-			'luxport_settings_group_' . $lang,
-			'luxport_settings_' . $lang,
-			array(
-				'type'              => 'array',
-				'sanitize_callback' => 'luxport_sanitize_translation',
-			)
-		);
-	}
+	luxport_settings()->register();
 }
 
 /** Other languages store only their texts. */
 function luxport_sanitize_translation( $input ) {
-	$clean = luxport_sanitize_settings( $input );
-	foreach ( luxport_settings_schema() as $section ) {
-		foreach ( $section['fields'] as $key => $field ) {
-			if ( ! luxport_is_translatable( $key, $field[1] ) ) {
-				unset( $clean[ $key ] );
-			}
-		}
-	}
-	return $clean;
+	return luxport_settings()->sanitize_translation( $input );
 }
 add_action( 'admin_init', 'luxport_register_settings' );
 
 function luxport_sanitize_settings( $input ) {
-	$input = is_array( $input ) ? $input : array();
-	$clean = array();
-	foreach ( luxport_settings_schema() as $section ) {
-		foreach ( $section['fields'] as $key => $field ) {
-			$type = $field[1];
-			$raw  = isset( $input[ $key ] ) ? wp_unslash( $input[ $key ] ) : '';
-			switch ( $type ) {
-				case 'checkbox':
-					$clean[ $key ] = empty( $raw ) ? 0 : 1;
-					break;
-				case 'select':
-					$clean[ $key ] = isset( $field[3][ $raw ] ) ? $raw : $field[2];
-					break;
-				case 'image':
-				case 'file':
-				case 'number':
-					$clean[ $key ] = absint( $raw );
-					break;
-				case 'email':
-					$clean[ $key ] = sanitize_email( $raw );
-					break;
-				case 'url':
-					$clean[ $key ] = esc_url_raw( $raw );
-					break;
-				case 'textarea':
-					$clean[ $key ] = wp_kses_post( $raw );
-					break;
-				default:
-					$clean[ $key ] = sanitize_text_field( $raw );
-			}
-		}
-	}
-	return $clean;
+	return luxport_settings()->sanitize( $input );
 }
 
 function luxport_admin_assets( $hook ) {
-	if ( 'toplevel_page_lux-portfolio' !== $hook ) {
-		return;
+	if ( 'toplevel_page_lux-portfolio' === $hook ) {
+		Lux_Core_Assets::enqueue_admin( 'luxport' );
 	}
-	wp_enqueue_media();
-	wp_enqueue_style( 'luxport-admin', LUXPORT_URL . 'assets/admin.css', array(), LUXPORT_VERSION );
-	wp_enqueue_script( 'luxport-admin', LUXPORT_URL . 'assets/admin.js', array( 'jquery' ), LUXPORT_VERSION, true );
 }
 add_action( 'admin_enqueue_scripts', 'luxport_admin_assets' );
 
@@ -602,52 +527,7 @@ function luxport_render_settings_page() {
 }
 
 function luxport_render_field( $key, $field, $value, $option = 'luxport_settings' ) {
-	list( $label, $type ) = $field;
-	$name = $option . '[' . $key . ']';
-	$id   = 'luxport_' . $key;
-	echo '<tr><th scope="row"><label for="' . esc_attr( $id ) . '">' . esc_html( $label ) . '</label></th><td>';
-	switch ( $type ) {
-		case 'checkbox':
-			echo '<input type="hidden" name="' . esc_attr( $name ) . '" value="0">';
-			echo '<input type="checkbox" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="1" ' . checked( 1, (int) $value, false ) . '>';
-			break;
-		case 'textarea':
-			echo '<textarea class="large-text" rows="4" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '">' . esc_textarea( $value ) . '</textarea>';
-			break;
-		case 'select':
-			echo '<select id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '">';
-			foreach ( $field[3] as $opt_val => $opt_label ) {
-				echo '<option value="' . esc_attr( $opt_val ) . '" ' . selected( $value, $opt_val, false ) . '>' . esc_html( $opt_label ) . '</option>';
-			}
-			echo '</select>';
-			break;
-		case 'number':
-			echo '<input type="number" min="0" class="small-text" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '">';
-			break;
-		case 'file':
-			$furl  = $value ? wp_get_attachment_url( (int) $value ) : '';
-			$fname = $furl ? wp_basename( $furl ) : '';
-			echo '<div class="lux-file-field">';
-			echo '<input type="hidden" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '">';
-			echo '<p class="lux-file-name"' . ( $furl ? '' : ' style="display:none"' ) . '><a href="' . esc_url( $furl ) . '" target="_blank" rel="noopener">' . esc_html( $fname ) . '</a></p>';
-			echo '<p><button type="button" class="button lux-file-select">' . esc_html__( 'Choose PDF', 'lux-portfolio' ) . '</button> ';
-			echo '<button type="button" class="button-link lux-file-remove"' . ( $furl ? '' : ' style="display:none"' ) . '>' . esc_html__( 'Remove', 'lux-portfolio' ) . '</button></p>';
-			echo '</div>';
-			break;
-		case 'image':
-			$src = $value ? wp_get_attachment_image_url( (int) $value, 'medium' ) : '';
-			echo '<div class="lux-image-field">';
-			echo '<input type="hidden" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '">';
-			echo '<img class="lux-image-preview" src="' . esc_url( $src ) . '" alt=""' . ( $src ? '' : ' style="display:none"' ) . '>';
-			echo '<p><button type="button" class="button lux-image-select">' . esc_html__( 'Choose image', 'lux-portfolio' ) . '</button> ';
-			echo '<button type="button" class="button-link lux-image-remove"' . ( $src ? '' : ' style="display:none"' ) . '>' . esc_html__( 'Remove', 'lux-portfolio' ) . '</button></p>';
-			echo '</div>';
-			break;
-		default:
-			$input_type = in_array( $type, array( 'email', 'url' ), true ) ? $type : 'text';
-			echo '<input type="' . esc_attr( $input_type ) . '" class="regular-text" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '">';
-	}
-	echo '</td></tr>';
+	luxport_settings()->field( $key, $field, $value, $option );
 }
 
 /** Re-check URLs after settings change (portfolio source can switch case-study pages on/off). */

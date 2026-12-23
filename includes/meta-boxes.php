@@ -94,8 +94,7 @@ function luxport_project_admin_assets( $hook ) {
 	$screen = get_current_screen();
 	if ( in_array( $hook, array( 'post.php', 'post-new.php' ), true ) && $screen && 'luxport_project' === $screen->post_type ) {
 		wp_enqueue_media();
-		wp_enqueue_style( 'luxport-admin', LUXPORT_URL . 'assets/admin.css', array(), LUXPORT_VERSION );
-		wp_enqueue_script( 'luxport-admin', LUXPORT_URL . 'assets/admin.js', array( 'jquery' ), LUXPORT_VERSION, true );
+		Lux_Core_Assets::enqueue_admin( 'luxport' );
 	}
 }
 add_action( 'admin_enqueue_scripts', 'luxport_project_admin_assets' );
