@@ -24,6 +24,7 @@ function luxport_settings_schema() {
 				'show_services'   => array( 'Show Services section', 'checkbox', 1 ),
 				'show_faq'        => array( 'Show FAQ section', 'checkbox', 1 ),
 				'show_contact'    => array( 'Show Contact section', 'checkbox', 1 ),
+				'show_posts'      => array( 'Show your 3 newest blog posts at the end of the portfolio (hidden in a language that has no posts)', 'checkbox', 0 ),
 				'load_everywhere' => array( 'Load the lux CSS/JS on every page (so other pages can use class="lux")', 'checkbox', 1 ),
 			),
 		),
@@ -129,6 +130,16 @@ function luxport_settings_schema() {
 				'faq_title'     => array( 'Heading', 'text', 'Questions about' ),
 				'faq_highlight' => array( 'Heading glowing words', 'text', 'working with me' ),
 				'faq_lead'      => array( 'Intro text', 'textarea', 'Quick answers about who I am, what I do and how to hire me.' ),
+			),
+		),
+		'posts'      => array(
+			'title'  => __( 'Latest posts section', 'lux-portfolio' ),
+			'fields' => array(
+				'posts_eyebrow'   => array( 'Small label', 'text', 'Blog' ),
+				'posts_title'     => array( 'Heading', 'text', 'Latest' ),
+				'posts_highlight' => array( 'Heading glowing words', 'text', 'articles' ),
+				'posts_lead'      => array( 'Intro text', 'textarea', 'Practical website and SEO tips for business owners.' ),
+				'posts_button'    => array( 'Button label (links to your blog page)', 'text', 'All articles' ),
 			),
 		),
 		'contact'    => array(

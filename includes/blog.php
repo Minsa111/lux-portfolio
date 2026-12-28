@@ -95,7 +95,8 @@ function luxport_blog_read_time( $post ) {
 }
 
 /** One card. The title link is stretched over the whole card, so there is one real link. */
-function luxport_blog_card( $post, $first = false ) {
+function luxport_blog_card( $post, $first = false, $heading_tag = 'h2' ) {
+	$heading_tag = 'h3' === $heading_tag ? 'h3' : 'h2';
 	$link  = get_permalink( $post );
 	$cats  = get_the_category( $post->ID );
 	$cat   = $cats ? $cats[0]->name : '';
@@ -113,13 +114,38 @@ function luxport_blog_card( $post, $first = false ) {
 	if ( $cat ) {
 		$h .= '<div class="lux-eyebrow lux-blog-cat">' . esc_html( $cat ) . '</div>';
 	}
-	$h .= '<h2 class="lux-blog-title"><a class="lux-blog-link" href="' . esc_url( $link ) . '">' . esc_html( get_the_title( $post ) ) . '</a></h2>';
+	$h .= '<' . $heading_tag . ' class="lux-blog-title"><a class="lux-blog-link" href="' . esc_url( $link ) . '">' . esc_html( get_the_title( $post ) ) . '</a></' . $heading_tag . '>';
 	if ( $excerpt ) {
 		$h .= '<p class="lux-blog-excerpt">' . esc_html( $excerpt ) . '</p>';
 	}
 	$h .= '<p class="lux-blog-meta"><time datetime="' . esc_attr( get_the_date( 'c', $post ) ) . '">' . esc_html( date_i18n( 'j F Y', get_post_time( 'U', false, $post ) ) ) . '</time><span aria-hidden="true">·</span><span>' . esc_html( luxport_blog_read_time( $post ) ) . '</span></p>';
 	$h .= '</div></article>';
 	return $h;
+}
+
+/** Homepage section: the newest posts in the current language, with a link to the blog page. Empty when there are none. */
+function luxport_html_latest_posts() {
+	$o = luxport_get_settings();
+	$q = luxport_blog_query( array( 'posts_per_page' => 3, 'category' => '' ) );
+	if ( ! $q->posts ) {
+		return '';
+	}
+	$url = luxport_blog_page_url();
+	$h   = '<div class="lux-sec" id="lux-posts"><div class="lux-wrap">';
+	$h  .= '<div class="lux-r"><div class="lux-eyebrow">' . esc_html( $o['posts_eyebrow'] ) . '</div>';
+	$h  .= '<h2>' . luxport_heading( $o['posts_title'], $o['posts_highlight'] ) . '</h2>';
+	if ( $o['posts_lead'] ) {
+		$h .= '<p class="lux-lead">' . esc_html( $o['posts_lead'] ) . '</p>';
+	}
+	$h .= '</div><div class="lux-blog-grid">';
+	foreach ( $q->posts as $post ) {
+		$h .= luxport_blog_card( $post, false, 'h3' );
+	}
+	$h .= '</div>';
+	if ( $url && $o['posts_button'] ) {
+		$h .= '<div class="lux-cta lux-cta-center lux-posts-more"><a class="lux-btn ghost" href="' . esc_url( $url ) . '">' . esc_html( $o['posts_button'] ) . ' ' . luxport_svg( 'arrow-right' ) . '</a></div>';
+	}
+	return $h . '</div></div>';
 }
 
 /** Prev / numbered / next links (?halaman=N). */

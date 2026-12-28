@@ -4,7 +4,7 @@ Tags: portfolio, personal website, freelancer, case study, elementor
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 2.6.2
+Stable tag: 2.7.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -76,6 +76,10 @@ Give any Elementor container the CSS class "lux" and use the lux- classes inside
 * GitHub (api.github.com): the WordPress admin checks the plugin's GitHub repository for new releases, at most every 6 hours. Only the request itself is sent, no site data. GitHub's privacy statement: https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement
 
 == Changelog ==
+
+= 2.7.0 =
+* New: optional "Latest posts" section at the end of the portfolio: your 3 newest blog posts and a link to the blog page. Turn it on in Profile & Settings → General. It is hidden in a language that has no posts.
+* The header menu keeps 7 items on one line on small laptops.
 
 = 2.6.2 =
 * Fix: the centered hero name no longer runs off the right edge on screens about 900 to 1230px wide.

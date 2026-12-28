@@ -378,6 +378,8 @@ body .lux-header .lux-lang a.is-current{color:#fff;background:linear-gradient(13
 .lux-header-logo{justify-self:start}
 .lux-menu{margin:0;justify-self:center}
 .lux-header-right{justify-self:end;display:flex;align-items:center;gap:12px}
+/* small laptops and landscape tablets: room for a 7th menu item */
+@media (min-width:901px) and (max-width:1023px){.lux-header-in{gap:16px}.lux-menu>ul{gap:14px}}
 body .lux-header .lux-burger{margin-left:0}
 @media (max-width:900px){
   .lux-header-in{display:flex;gap:12px}
@@ -664,6 +666,7 @@ body .lux .lux-blog-link{color:var(--txt);text-decoration:none}
 .lux-blog-card:has(.lux-blog-link:focus-visible){outline:2px solid var(--p2);outline-offset:3px}
 .lux-blog-excerpt{color:var(--mut);font-size:15px;line-height:1.65;margin:0}
 .lux-blog-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:auto 0 0;padding-top:6px;font-size:13px;color:var(--mut)}
+.lux-posts-more{margin-top:38px}
 .lux-blog-pages{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:44px}
 .lux-blog-pg{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:14px;text-decoration:none;transition:border-color .2s,box-shadow .2s}
 body .lux a.lux-blog-pg{color:var(--txt)}

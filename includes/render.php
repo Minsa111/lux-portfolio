@@ -1800,6 +1800,9 @@ function luxport_sc_portfolio() {
 	if ( $o['show_faq'] ) {
 		$inner .= luxport_html_faq();
 	}
+	if ( $o['show_posts'] ) {
+		$inner .= luxport_html_latest_posts();
+	}
 	if ( $o['show_footer'] ) {
 		$inner .= '<div class="lux-wrap">' . luxport_html_footer() . '</div>';
 	}
