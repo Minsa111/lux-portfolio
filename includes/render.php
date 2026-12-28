@@ -454,7 +454,15 @@ function luxport_html_projects( $count = null, $heading_tag = 'h2' ) {
 	$heading_tag = 'h1' === $heading_tag ? 'h1' : 'h2';
 	$o     = luxport_get_settings();
 	$count = null === $count ? (int) $o['work_count'] : (int) $count;
-	$items = luxport_portfolio_items( $count );
+	$items = luxport_portfolio_items();
+	// The full Portfolio page (h1) always keeps the manual order.
+	if ( 'newest' === $o['work_order'] && 'h2' === $heading_tag ) {
+		$items = luxport_sort_newest( $items );
+	}
+	$more = $count > 0 && count( $items ) > $count;
+	if ( $more ) {
+		$items = array_slice( $items, 0, $count );
+	}
 	$html  = '<div class="lux-sec" id="lux-work"><div class="lux-wrap">';
 	$html .= '<div class="lux-r"><div class="lux-eyebrow">' . esc_html( $o['work_eyebrow'] ) . '</div>';
 	$html .= '<' . $heading_tag . '>' . luxport_heading( $o['work_title'], $o['work_highlight'] ) . '</' . $heading_tag . '>';
@@ -465,8 +473,35 @@ function luxport_html_projects( $count = null, $heading_tag = 'h2' ) {
 	foreach ( $items as $i => $p ) {
 		$html .= 'post' === $p->post_type ? luxport_post_card( $p, $i ) : luxport_project_card( $p, $i );
 	}
-	$html .= '</div></div></div>';
+	$html .= '</div>';
+	$index = $more ? luxport_portfolio_index_url() : '';
+	if ( $index ) {
+		$html .= '<p class="lux-cs-all"><a class="lux-btn ghost" href="' . esc_url( $index ) . '">' . esc_html( luxport_t( 'See all projects' ) ) . ' ' . luxport_svg( 'arrow-right' ) . '</a></p>';
+	}
+	$html .= '</div></div>';
 	return $html;
+}
+
+/** Newest first. Items added in the same minute (an import) keep their manual order. */
+function luxport_sort_newest( $items ) {
+	usort(
+		$items,
+		function ( $a, $b ) {
+			$by_date = strcmp( substr( $b->post_date, 0, 16 ), substr( $a->post_date, 0, 16 ) );
+			return $by_date ? $by_date : $a->menu_order - $b->menu_order;
+		}
+	);
+	return $items;
+}
+
+/** Address of the page that lists every portfolio item, or '' when there is none. */
+function luxport_portfolio_index_url() {
+	$o = luxport_get_settings();
+	if ( 'posts' === $o['work_source'] ) {
+		$term = get_category_by_slug( sanitize_title( $o['work_category'] ) );
+		return $term ? (string) get_category_link( $term ) : '';
+	}
+	return luxport_uses_cpt_pages() ? (string) get_post_type_archive_link( 'luxport_project' ) : '';
 }
 
 /** Projects (built-in) or blog posts in the portfolio category, depending on the setting. */
