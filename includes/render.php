@@ -185,7 +185,13 @@ function luxport_html_hero_centered() {
 	$html .= luxport_image_tag( $photo, 'full', luxport_placeholder( 'portrait' ), $alt, '', true );
 	$html .= '</div>';
 	// One H1 that says who and what. Its parts are placed around the photo by CSS.
-	$html .= '<h1 class="lux-hc-h1"><span class="lux-hc-name">' . esc_html( $name ) . '</span>';
+	if ( $nick && isset( $a['hero_name'] ) && 'nick' === $a['hero_name'] ) {
+		// Short name large, full name small below it. --nl (number of letters) keeps a longer short name on one line.
+		$len   = function_exists( 'mb_strlen' ) ? mb_strlen( $nick ) : strlen( $nick );
+		$html .= '<h1 class="lux-hc-h1"><span class="lux-hc-name lux-hc-name--nick" style="--nl:' . (int) $len . '">' . esc_html( $nick ) . ' <span class="lux-hc-full">' . esc_html( $name ) . '</span></span>';
+	} else {
+		$html .= '<h1 class="lux-hc-h1"><span class="lux-hc-name">' . esc_html( $name ) . '</span>';
+	}
 	if ( $words ) {
 		$html .= ' <span class="lux-hc-role lux-hc-role-l">' . esc_html( $words[0] ) . '</span>';
 		if ( isset( $words[1] ) ) {

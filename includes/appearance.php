@@ -123,6 +123,7 @@ function luxport_appearance_defaults() {
 		'font'        => 'grotesk',
 		'hero'        => 'split',
 		'hero_photo'  => 0,
+		'hero_name'   => 'full',
 		'hero_stack'  => '',
 		'skills'      => 'pills',
 		'logo_light'  => 0,
@@ -278,6 +279,7 @@ function luxport_appearance_sanitize( $in ) {
 	}
 	$out['hero']        = ( isset( $in['hero'] ) && isset( luxport_appearance_hero_styles()[ $in['hero'] ] ) ) ? $in['hero'] : 'split';
 	$out['hero_photo']  = isset( $in['hero_photo'] ) ? absint( $in['hero_photo'] ) : 0;
+	$out['hero_name']   = ( isset( $in['hero_name'] ) && 'nick' === $in['hero_name'] ) ? 'nick' : 'full';
 	$out['hero_stack']  = isset( $in['hero_stack'] ) ? sanitize_textarea_field( $in['hero_stack'] ) : '';
 	$out['skills']      = ( isset( $in['skills'] ) && isset( luxport_appearance_skills_styles()[ $in['skills'] ] ) ) ? $in['skills'] : 'pills';
 	$out['logo_light']  = isset( $in['logo_light'] ) ? absint( $in['logo_light'] ) : 0;
@@ -333,6 +335,11 @@ function luxport_appearance_page() {
 						echo '<option value="' . esc_attr( $v ) . '" ' . selected( $a['hero'], $v, false ) . '>' . esc_html( $label ) . '</option>';
 					}
 					echo '</select><p class="description">' . esc_html__( 'Centered: a big photo in the middle, the Job title split left and right of it and your Full name in huge capitals along the bottom. Used by both looks of the visitor switch.', 'lux-portfolio' ) . '</p></td></tr>';
+					echo '<tr><th scope="row"><label for="lux_ap_hero_name">' . esc_html__( 'Centered hero name', 'lux-portfolio' ) . '</label></th><td><select id="lux_ap_hero_name" name="luxport_appearance[hero_name]">';
+					foreach ( array( 'full' => __( 'Full name', 'lux-portfolio' ), 'nick' => __( 'Short name large, full name below', 'lux-portfolio' ) ) as $v => $label ) {
+						echo '<option value="' . esc_attr( $v ) . '" ' . selected( $a['hero_name'], $v, false ) . '>' . esc_html( $label ) . '</option>';
+					}
+					echo '</select><p class="description">' . esc_html__( 'The short name is the first "Also known as" name in Profile & Settings.', 'lux-portfolio' ) . '</p></td></tr>';
 					luxport_render_field( 'hero_photo', array( __( 'Centered hero photo (a cut-out portrait with a transparent background works best; empty = use the profile photo)', 'lux-portfolio' ), 'image' ), $a['hero_photo'], 'luxport_appearance' );
 					luxport_render_field( 'hero_stack', array( __( 'Centered hero tech stack: shown as a slowly scrolling strip under your name (comma separated; empty = no strip)', 'lux-portfolio' ), 'textarea' ), $a['hero_stack'], 'luxport_appearance' );
 					echo '<tr><th scope="row"><label for="lux_ap_skills">' . esc_html__( 'About skills', 'lux-portfolio' ) . '</label></th><td><select id="lux_ap_skills" name="luxport_appearance[skills]">';
